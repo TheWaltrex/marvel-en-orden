@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14181C">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Marvel en orden">
+<meta name="description" content="La cronología canon completa del UCM en orden cronológico, con Netflix, Sony y Fox en su sitio: pósteres, peso de cada título, escenas de créditos, versiones recomendadas y seguimiento de lo visto.">
+<title>Marvel, en orden · La cronología canon completa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%2314181C'/%3E%3Cpath d='M10 38C10 26 22 30 24 23S33 12 37 12' fill='none' stroke='%23FF8000' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='38' r='4' fill='%2300E054'/%3E%3Ccircle cx='37' cy='12' r='7' fill='none' stroke='%2340BCF4' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://image.tmdb.org">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+ --bg:#14181C;--bg2:#1B2128;--panel:#2C3440;--panel2:#384352;--line:#2C3440;--line2:#445566;--ink:#FFFFFF;--txt:#DDEEFF;--muted:#99AABB;--dim:#778899;
+ --or:#FF8000;--gr:#00E054;--bl:#40BCF4;--stop:#FF4D5E;--par:#B18CFF;
+ --tR:#FF4D5E;--tA:#F5C518;--tV:#00E054;--tZ:#40BCF4;--tG:#8C9BAB;
+ --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);scroll-padding-top:calc(env(safe-area-inset-top,0px) + 190px)}
+body{margin:0;background:var(--bg);color:var(--muted);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 90px}
+button{font:inherit}
+.skiplink{position:absolute;left:-9999px;top:8px;z-index:40;background:var(--or);color:#14181C;padding:8px 12px;border-radius:4px;font-weight:700;text-decoration:none}
+.skiplink:focus{left:12px}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Cabecera */
+.hero{position:relative;padding:calc(40px + env(safe-area-inset-top,0px)) 0 10px}
+.hero::before{content:"";position:absolute;inset:0 -50vw;z-index:-1;background:radial-gradient(1000px 360px at 50% -40px,rgba(64,188,244,.10),transparent 70%),radial-gradient(700px 300px at 85% 0,rgba(255,128,0,.08),transparent 70%)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:40px;height:40px;flex:none}
+.brand small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--serif);font-weight:800;color:var(--ink);font-size:clamp(42px,7.4vw,68px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{font-style:italic;font-weight:500;color:var(--muted)}
+.lede{max-width:66ch;margin:14px 0 0;font-size:16px;color:var(--txt)}
+.lede b{color:var(--ink)}
+.ioshint{margin:14px 0 0;max-width:66ch;padding:10px 12px;border-radius:6px;background:rgba(64,188,244,.1);border:1px solid rgba(64,188,244,.35);font-size:14px;color:var(--txt)}
+.ioshint b{color:var(--bl)}
+.ioshint .ghost{margin-left:6px;padding:3px 9px}
+.stats{display:flex;flex-wrap:wrap;margin-top:26px;row-gap:14px}
+.stat{padding:0 24px;border-left:1px solid var(--line)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat b{display:block;color:var(--ink);font-size:30px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat.sw b{color:var(--or)}
+.stat small{font-size:13px;color:var(--muted)}
+.bar{height:4px;background:var(--panel);border-radius:2px;overflow:hidden;margin-top:22px;display:flex}
+.bar i{display:block;height:100%;width:0;transition:width .4s}
+.forecast{margin:10px 0 0;font-size:14px;max-width:66ch;min-height:1.55em}
+.forecast b{color:var(--ink);font-weight:600}
+.forecast .ok{color:var(--gr);font-weight:600}
+
+.nextcard{margin-top:22px;display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;background:linear-gradient(90deg,var(--bg2),rgba(27,33,40,.4));border:1px solid var(--line);border-radius:8px;padding:12px;max-width:640px;cursor:pointer;text-align:left;color:inherit;width:100%}
+.nextcard:hover{border-color:var(--line2)}
+.nextcard .pst{width:92px}
+.nextcard small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--or)}
+.nextcard .nt{display:block;font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.15;color:var(--ink);margin-top:2px}
+.nextcard .nf{display:block;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--txt);margin-top:4px}
+.nextcard .nm{display:block;font-size:13px;color:var(--dim);margin-top:6px}
+.nextbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.upto{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px;max-width:640px}
+.upto select{flex:1 1 220px;min-width:0;background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:4px;font:inherit;font-size:14px;padding:6px 8px}
+
+/* Leyenda */
+.legend{margin-top:28px;background:var(--bg2);border-radius:8px;padding:16px 18px}
+.legend h2{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:10px}
+.tierk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.4}
+.tierk .sw{flex:none;width:12px;height:12px;border-radius:50%;margin-top:3px;background:var(--c)}
+.tierk b{display:block;color:var(--c);font-size:14px}
+.cuesk{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.cuesk span{display:inline-flex;align-items:center;gap:6px}
+.cuesk svg{width:18px;height:18px;flex:none}
+
+/* Controles */
+.controls{position:sticky;top:0;z-index:20;background:rgba(20,24,28,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;padding-top:calc(10px + env(safe-area-inset-top,0px));margin-top:24px;border-bottom:1px solid var(--line)}
+.crow{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}
+.crow+.crow{margin-top:8px}
+.seg{display:flex;gap:3px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line2);background:transparent;color:var(--muted);font-weight:600;font-size:13px;padding:6px 11px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--panel);border-color:var(--panel);color:var(--ink)}
+.seg button svg{width:15px;height:15px}
+.lvl button .d{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.lvl button .ds{display:inline-flex;gap:2px}
+.search{flex:1 1 180px;min-width:150px;position:relative}
+.search input{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:4px;color:var(--ink);font:inherit;font-size:14px;padding:6px 10px 6px 30px}
+.search input:focus{outline:none;border-color:var(--or)}
+.search svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--dim)}
+.chk{font-size:13.5px;display:flex;gap:7px;align-items:center;cursor:pointer;white-space:nowrap}
+.chk input{accent-color:var(--gr);width:16px;height:16px}
+.where{display:flex;align-items:center;gap:9px;background:none;border:0;padding:0 0 8px;color:var(--muted);font-size:13.5px;text-align:left;cursor:pointer;width:100%}
+.where b{color:var(--ink)}
+.where:hover b{text-decoration:underline}
+.where .pin{flex:none;width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 3px rgba(255,128,0,.3)}
+.viewnote{margin:16px 0 0;max-width:70ch;font-size:14px}
+.empty{margin:40px 0;color:var(--muted);font-size:15px}
+
+/* Tramos */
+section.tramo{margin-top:54px}
+.th{display:grid;grid-template-columns:auto 1fr auto;gap:2px 16px;align-items:end;padding:16px 0 12px;border-top:1px solid var(--line2)}
+.th .no{grid-row:1/3;font-family:var(--serif);font-weight:800;font-size:54px;line-height:.85;color:var(--line2);font-variant-numeric:tabular-nums}
+.th small{color:var(--muted);font-size:13px;grid-column:2}
+.th h2{grid-column:2;margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(24px,4.2vw,32px);line-height:1.08;color:var(--ink)}
+.th .cnt{grid-column:3;grid-row:1/3;align-self:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.th .cnt.full{color:var(--gr);font-weight:700}
+.intro{margin:0 0 12px;max-width:70ch;font-size:15px;color:var(--txt)}
+section.mv .th{border-top:1px dashed var(--bl)}
+section.mv .th .no{color:color-mix(in srgb,var(--bl) 55%,var(--bg))}
+.mvlab{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bl)}
+.mvlab svg{width:14px;height:14px}
+
+/* Lista */
+ol.list{list-style:none;margin:0;padding:0}
+li.row{position:relative;display:grid;grid-template-columns:30px 64px 1fr 44px;gap:14px;align-items:center;padding:12px 10px 12px 6px;border-radius:6px;cursor:pointer;transition:background-color .15s}
+li.row+li.row{border-top:1px solid var(--line)}
+li.row:hover{background:var(--bg2)}
+li.row:hover+li.row{border-top-color:transparent}
+li.row::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--c)}
+.n{font-size:14px;font-weight:600;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+.pst{display:block;position:relative;aspect-ratio:2/3;border-radius:4px;overflow:hidden;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(221,238,255,.1),0 2px 8px rgba(0,0,0,.35)}
+.pst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pst::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(221,238,255,.12);pointer-events:none}
+.pst .fb{position:absolute;inset:0;display:flex;align-items:flex-end;padding:6px;font-family:var(--serif);font-weight:700;font-size:11px;line-height:1.15;color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 35%,var(--panel)),var(--bg2))}
+.pst .parov{position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(177,140,255,.35) 0 6px,rgba(20,24,28,.55) 6px 12px);display:flex;align-items:center;justify-content:center;color:#fff}
+.pst .parov svg{width:26px;height:26px;filter:drop-shadow(0 1px 2px #000)}
+.meta{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;margin-bottom:3px;font-size:12px}
+.tier{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--c)}
+.tier i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--txt);background:var(--panel);padding:1px 7px;border-radius:3px;white-space:nowrap}
+.chip svg{width:12px;height:12px;flex:none}
+.chip.mvc{background:transparent;border:1px dashed var(--bl);color:#BFE6FA}
+.chip.nfx,.chip.hk{background:rgba(229,9,20,.16);color:#FF9AA0}
+.segs{display:inline-flex;gap:2px}
+.segs i{width:4px;height:9px;border-radius:1px;background:var(--line2)}
+.segs i.on{background:var(--ink)}
+.here{display:none;font-size:11px;font-weight:700;color:#14181C;background:var(--or);padding:1px 7px;border-radius:3px}
+li.row.current .here{display:inline-flex}
+.t{margin:0;font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.2;color:var(--ink)}
+.t .yr{font-family:var(--sans);font-weight:400;font-size:15px;color:var(--muted);margin-left:6px;white-space:nowrap}
+.fr{margin:3px 0 0;font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.4;color:var(--txt);max-width:70ch}
+.sub{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--dim)}
+.sub .ic{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.sub .ic svg{width:16px;height:16px}
+.sub .ic.no{color:var(--stop)}.sub .ic.si{color:var(--gr)}.sub .ic.pre{color:var(--bl)}.sub .ic.ver{color:var(--tA)}.sub .ic.nt{color:var(--muted)}
+.sub .epp{color:var(--tA);font-weight:600}
+li.row.par{background:repeating-linear-gradient(135deg,rgba(177,140,255,.06) 0 10px,transparent 10px 20px);box-shadow:inset 0 0 0 1px rgba(177,140,255,.35);margin:6px 0}
+li.row.par .t{font-size:17px;color:#E4D9FF}
+li.row.par .parl{color:var(--par);font-weight:700;display:inline-flex;align-items:center;gap:5px}
+li.row.par .parl svg{width:14px;height:14px}
+li.row.par+li.row,li.row+li.row.par{border-top-color:transparent}
+li.row.current{background:rgba(255,128,0,.06);box-shadow:inset 0 0 0 2px rgba(255,128,0,.6)}
+li.row.current+li.row,li.row+li.row.current{border-top-color:transparent}
+li.row.done .t,li.row.done .fr{opacity:.55}
+li.row.done .pst img{filter:grayscale(.35) brightness(.7)}
+li.row.done .n{color:var(--gr)}
+li.row.flash{animation:fl 1.4s ease-out}
+@keyframes fl{0%{background:rgba(255,128,0,.25)}100%{background:transparent}}
+
+/* Ojo de visto */
+.eye{appearance:none;-webkit-appearance:none;width:36px;height:36px;margin:0;cursor:pointer;background:var(--dim);border:0;-webkit-mask:var(--eyeM) center/28px no-repeat;mask:var(--eyeM) center/28px no-repeat;transition:background-color .15s;justify-self:center}
+:root{--eyeM:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5C6.5 5 2.4 8.6 1 12c1.4 3.4 5.5 7 11 7s9.6-3.6 11-7c-1.4-3.4-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'/%3E%3C/svg%3E")}
+.eye:hover{background:var(--muted)}
+.eye:checked{background:var(--gr)}
+
+/* Cuadrícula */
+ol.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:18px 14px}
+li.cell{position:relative;cursor:pointer}
+li.cell .pst{border-radius:5px;transition:transform .15s,box-shadow .15s}
+li.cell:hover .pst{transform:translateY(-2px);box-shadow:0 0 0 2px var(--c),0 8px 20px rgba(0,0,0,.5)}
+li.cell .tb{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c);z-index:2}
+li.cell .num{position:absolute;top:5px;left:5px;z-index:2;font-size:11px;font-weight:700;color:#fff;background:rgba(20,24,28,.78);padding:0 5px;border-radius:3px;font-variant-numeric:tabular-nums}
+li.cell .badges{position:absolute;top:5px;right:5px;z-index:2;display:flex;gap:3px}
+li.cell .badges svg{width:16px;height:16px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+li.cell .cap{margin-top:6px;font-size:12.5px;line-height:1.3;color:var(--txt);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+li.cell .cap span{color:var(--dim)}
+li.cell .eye{position:absolute;right:4px;bottom:10px;z-index:3;width:30px;height:30px;background:rgba(255,255,255,.75);-webkit-mask-size:24px;mask-size:24px;opacity:0;transition:opacity .15s}
+li.cell:hover .eye,li.cell .eye:focus-visible,li.cell .eye:checked{opacity:1}
+li.cell .eye:checked{background:var(--gr)}
+li.cell.done .pst img{filter:grayscale(.4) brightness(.55)}
+li.cell.current .pst{box-shadow:0 0 0 3px var(--or)}
+li.cell.par .cap{color:#E4D9FF}
+
+/* Ficha */
+dialog.ficha{padding:0;border:0;background:var(--bg);color:var(--txt);width:min(960px,100%);max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+dialog.ficha::backdrop{background:rgba(8,10,12,.78);backdrop-filter:blur(3px)}
+.fx{position:relative;max-height:min(92vh,980px);overflow:auto;overscroll-behavior:contain}
+.fx .bd{position:absolute;inset:0 0 auto 0;height:340px;overflow:hidden;pointer-events:none}
+.fx .bd img{width:100%;height:100%;object-fit:cover;filter:blur(28px) saturate(1.3) brightness(.55);transform:scale(1.2)}
+.fx .bd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,28,.2),var(--bg) 96%)}
+.fbar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(180deg,rgba(20,24,28,.85),rgba(20,24,28,0))}
+.fbar .grp{display:flex;gap:6px}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;height:36px;padding:0 10px;border-radius:18px;border:1px solid rgba(221,238,255,.18);background:rgba(20,24,28,.6);color:var(--ink);cursor:pointer;font-size:13px;font-weight:600}
+.ib:hover{background:var(--panel)}
+.ib svg{width:18px;height:18px}
+.ib:disabled{opacity:.35;cursor:default}
+.fbody{position:relative;z-index:1;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding:6px 28px 30px}
+.fbody>*{min-width:0}
+.fmain h2{overflow-wrap:anywhere}
+.fside .pst{width:100%;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.fside .pst .fb{font-size:18px;padding:12px}
+.seenbtn{margin-top:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:5px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.seenbtn svg{width:20px;height:20px;color:var(--dim)}
+.seenbtn[aria-pressed="true"]{background:rgba(0,224,84,.12);border-color:var(--gr);color:var(--gr)}
+.seenbtn[aria-pressed="true"] svg{color:var(--gr)}
+.fside .when{display:block;text-align:center;font-size:12.5px;color:var(--dim);margin-top:6px;min-height:1.2em}
+.tmdb{display:flex;justify-content:center;margin-top:10px}
+.tmdb a{font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--line2)}
+.tmdb a:hover{color:var(--ink)}
+.fk{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fmain h2{margin:6px 0 0;font-family:var(--serif);font-weight:800;font-size:clamp(28px,4.6vw,40px);line-height:1.05;color:var(--ink)}
+.fmain h2 .yr{font-family:var(--sans);font-weight:400;font-size:.5em;color:var(--muted);margin-left:8px;white-space:nowrap}
+.fmain .orig{margin-top:4px;font-size:13.5px;color:var(--dim)}
+.fmain .meta{margin-top:12px}
+.ffr{margin:16px 0 0;font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.35;color:var(--ink);max-width:56ch;padding-left:14px;border-left:3px solid var(--c)}
+.fsec{margin-top:18px;max-width:64ch}
+.fsec h3{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fsec p{margin:0;font-size:15.5px;line-height:1.62;color:var(--txt)}
+.cues{display:flex;flex-direction:column;gap:9px;margin-top:18px;max-width:64ch}
+.cue{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;padding:10px 12px;border-radius:6px;background:var(--bg2);border-left:3px solid var(--cc,var(--line2))}
+.cue svg{flex:none;width:22px;height:22px;margin-top:-1px}
+.cue b{font-weight:700;color:var(--cc,var(--ink))}
+.cue span{color:var(--txt)}
+.cue.no{--cc:var(--stop)}.cue.si{--cc:var(--gr)}.cue.pre{--cc:var(--bl)}.cue.rec{--cc:var(--or)}.cue.ver{--cc:var(--tA)}
+.cue.info{background:transparent;padding:2px 0;border:0;color:var(--muted)}
+.cue.info span{color:var(--muted)}
+details.dd{margin-top:14px;max-width:64ch;background:var(--bg2);border:1px solid var(--line);border-radius:6px}
+details.dd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px;font-weight:700;color:var(--ink)}
+details.dd summary::-webkit-details-marker{display:none}
+details.dd summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .15s;flex:none}
+details.dd[open] summary::after{transform:rotate(-135deg)}
+details.dd summary svg{width:17px;height:17px;flex:none}
+details.dd summary small{font-weight:500;font-size:12px;color:var(--dim);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.spo summary svg{color:var(--or)}
+details.spo p{margin:0;padding:0 12px 12px;font-size:14.5px;line-height:1.62;color:var(--txt)}
+details.spo p.pt{color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+details.spo p.pt b{color:var(--or)}
+details.eps summary svg{color:var(--tA)}
+.epbar{flex:1 1 auto;max-width:200px;display:flex;gap:2px}
+.epbar i{flex:1;height:6px;border-radius:1px;background:var(--line2)}
+.epbar i.on{background:var(--gr)}
+.epc{color:var(--muted);font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+details.eps.full .epc{color:var(--gr)}
+.eplist{list-style:none;margin:0;padding:0 6px 8px}
+.ep label{display:grid;grid-template-columns:24px 26px 1fr auto;align-items:center;gap:8px;padding:3px 6px;border-radius:4px;cursor:pointer;font-size:14.5px}
+.ep label:hover{background:rgba(0,224,84,.07)}
+.ep .eye{width:26px;height:26px;-webkit-mask-size:20px;mask-size:20px}
+.epn{font-weight:700;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+.ept{color:var(--txt);min-width:0}
+.epm{font-size:12px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ep.on .ept{color:var(--muted)}
+.ep.on .epn{color:var(--gr)}
+.ep.nx label{box-shadow:inset 0 0 0 1px rgba(255,128,0,.6);background:rgba(255,128,0,.05)}
+details.notes summary svg{color:var(--muted)}
+details.notes.has summary svg{color:var(--or)}
+details.notes textarea{display:block;width:calc(100% - 24px);margin:0 12px 12px;min-height:90px;resize:vertical;background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:4px;font:inherit;font-size:14.5px;line-height:1.55;padding:8px 10px}
+details.notes textarea:focus{outline:none;border-color:var(--or)}
+details.notes .saved{display:block;margin:-6px 12px 10px;font-size:12px;color:var(--dim);min-height:1.2em}
+.fpos{margin-top:22px;font-size:12.5px;color:var(--dim)}
+
+/* Final */
+.final{margin-top:56px;display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;padding:22px;background:linear-gradient(120deg,rgba(255,128,0,.10),var(--bg2) 55%);border:1px solid var(--line);border-radius:10px}
+.final .pst{width:150px}
+.final .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+.final .ttl{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.05;color:var(--ink);margin-top:4px}
+.final p{margin:8px 0 0;max-width:62ch;color:var(--txt)}
+.final .cd{font-size:15px;color:var(--muted)}
+.final .cd b{color:var(--or);font-size:22px;font-variant-numeric:tabular-nums}
+.coming{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.coming li{display:flex;gap:8px;flex-wrap:wrap}
+.coming li b{color:var(--ink);font-weight:600}
+.coming li span{color:var(--dim)}
+.out{margin-top:54px}
+.out h2{margin:0 0 6px;font-family:var(--serif);font-weight:800;font-size:26px;color:var(--ink)}
+.out>p{margin:0 0 12px;max-width:66ch}
+.out ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 26px}
+.out li{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.out li b{display:block;color:var(--txt);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;align-items:center}
+.ghost{border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:13px;padding:7px 13px;border-radius:4px;cursor:pointer}
+.ghost:hover{color:var(--ink)}
+.ghost.danger:hover{color:var(--stop);border-color:var(--stop)}
+.btn{border:0;background:var(--or);color:#14181C;font-size:13px;font-weight:700;padding:8px 14px;border-radius:4px;cursor:pointer}
+.btn.danger{background:var(--stop);color:#fff}
+.btn.gr{background:var(--gr)}
+.foot{color:var(--dim);font-size:12.5px;margin-top:16px;max-width:80ch}
+.foot a{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);display:flex;gap:14px;align-items:center;background:var(--panel);color:var(--ink);padding:10px 12px 10px 16px;border-radius:6px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 28px);z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:none;border:0;color:var(--or);font-weight:700;cursor:pointer;padding:4px 6px;border-radius:4px;flex:none}
+dialog.sm{background:var(--bg2);color:var(--txt);border:1px solid var(--line2);border-radius:8px;padding:0;width:min(520px,calc(100% - 28px))}
+dialog.sm::backdrop{background:rgba(0,0,0,.6)}
+.dlg{padding:20px}
+.dlg h2{margin:0 0 6px;font-family:var(--serif);font-size:22px;color:var(--ink)}
+.dlg p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.dlg textarea{width:100%;min-height:90px;resize:vertical;background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:4px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;padding:8px}
+.dlg .err{color:var(--stop);margin:8px 0 0}
+.btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:700px){
+ .wrap{padding:0 14px 70px}
+ li.row{grid-template-columns:22px 52px 1fr 34px;gap:10px;padding:10px 4px 10px 6px}
+ .t{font-size:17px}.t .yr{font-size:13px}.fr{font-size:14px}
+ .th .no{font-size:42px}
+ .stat{padding:0 12px}.stat b{font-size:24px}
+ .eye{width:32px;height:32px}
+ ol.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 10px}
+ li.cell .eye{opacity:1}
+ dialog.ficha{border-radius:0;width:100%;height:100%;max-height:100%}
+ .fx{max-height:100%;height:100%}
+ .fbody{grid-template-columns:minmax(0,1fr);gap:16px;padding:0 16px 28px}
+ dialog.ficha{margin:0;inset:0}
+ .controls{position:static;padding-top:10px}
+ .crow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}
+ .crow::-webkit-scrollbar{display:none}
+ .seg{flex-wrap:nowrap;flex:none}
+ .seg button{white-space:nowrap}
+ .crow .search{flex:0 0 200px}
+ .ffr{font-size:18px}
+ html{scroll-padding-top:20px}
+ .fside{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:end}
+ .fside .seenbtn{margin-top:0}
+ .final{grid-template-columns:96px 1fr;gap:14px;padding:16px}.final .pst{width:96px}
+ .nextcard{grid-template-columns:70px 1fr}.nextcard .pst{width:70px}.nextcard .nt{font-size:19px}
+ .ep label{grid-template-columns:22px 22px 1fr auto;gap:6px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<a class="skiplink" href="#list">Saltar a la lista</a>
+<div class="wrap">
+<header class="hero">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M10 38C10 26 22 30 24 23S33 12 37 12" fill="none" stroke="var(--line2)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+      <path id="logoProg" d="M10 38C10 26 22 30 24 23S33 12 37 12" pathLength="100" fill="none" stroke="var(--or)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 100"/>
+      <circle cx="10" cy="38" r="4" fill="var(--gr)"/>
+      <circle cx="37" cy="12" r="7" fill="none" stroke="var(--bl)" stroke-width="3"/>
+    </svg>
+    <small>La cronología canon completa</small>
+  </div>
+  <h1>Marvel, <em>en orden</em></h1>
+  <p class="lede">Todo lo que cuenta para la historia del Universo Cinematográfico de Marvel, <b>en el orden en que ocurre</b>: las películas y series de Marvel Studios, y los Spider-Man de Sony y los X-Men de Fox que el UCM ha recuperado, colocados justo antes de donde hacen falta. Las series de Netflix, Daredevil y Punisher van en una rama aparte, la de Hell's Kitchen, que puedes mostrar u ocultar. Pulsa cualquier título para ver su ficha y marca el ojo cuando lo veas: se guarda en este navegador.</p>
+  <p class="ioshint" id="iosHint" hidden><b>En iPhone:</b> pulsa Compartir y luego «Añadir a pantalla de inicio», y ábrela siempre desde ese icono. Así se queda como una app y lo que marques no se borra. <button class="ghost" id="iosOk">Entendido</button></p>
+  <div class="stats">
+    <div class="stat"><b id="prog">0/0</b><small>títulos vistos</small></div>
+    <div class="stat"><b id="hrs">–</b><small>horas por delante</small></div>
+    <div class="stat sw"><b id="days">–</b><small id="daysLbl">días para Secret Wars</small></div>
+    <div class="stat"><b id="pace">–</b><small id="paceLbl">al día para llegar con todo visto</small></div>
+  </div>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <p class="forecast" id="forecast" aria-live="polite"></p>
+  <div id="nextWrap" hidden>
+    <button class="nextcard" id="nextCard"></button>
+    <div class="nextbtns"><button class="btn gr" id="nextMark">Ya lo he visto</button><button class="ghost" id="nextGo">Llévame a la lista</button></div>
+  </div>
+  <div class="upto">
+    <label for="upto">Ya lo tengo visto todo hasta:</label>
+    <select id="upto"></select>
+    <button class="ghost" id="uptoBtn">Marcar</button>
+  </div>
+  <section class="legend" aria-labelledby="lgT">
+    <h2 id="lgT">El color indica cuánto pesa cada título</h2>
+    <div class="tiers" id="tiersK"></div>
+    <div class="cuesk" id="cuesK"></div>
+  </section>
+</header>
+
+<div class="controls" id="controls">
+  <button class="where" id="where" hidden></button>
+  <div class="crow">
+    <div class="seg" id="mode" role="group" aria-label="Vista"></div>
+    <div class="seg" id="order" role="group" aria-label="Orden">
+      <button data-o="crono" aria-pressed="true">Cronológico</button>
+      <button data-o="estreno" aria-pressed="false">Por estreno</button>
+    </div>
+    <div class="seg" id="kind" role="group" aria-label="Tipo">
+      <button data-k="all" aria-pressed="true">Todo</button>
+      <button data-k="peli" aria-pressed="false">Películas</button>
+      <button data-k="serie" aria-pressed="false">Series</button>
+      <button data-k="esp" aria-pressed="false">Especiales</button>
+    </div>
+  </div>
+  <div class="crow">
+    <div class="seg lvl" id="lvl" role="group" aria-label="Qué mostrar según su peso"></div>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="q" placeholder="Buscar título, personaje…" aria-label="Buscar"></label>
+    <label class="chk" title="Netflix, Daredevil y Punisher: van aparte y no tocan la trama principal"><input type="checkbox" id="showHK"> Rama de Hell's Kitchen</label>
+    <label class="chk"><input type="checkbox" id="hideDone"> Ocultar lo visto</label>
+  </div>
+</div>
+
+<noscript><p style="margin-top:30px;color:#DDEEFF">Esta guía necesita JavaScript para mostrar la lista y guardar tu progreso.</p></noscript>
+<p class="viewnote" id="viewNote"></p>
+<main id="list" tabindex="-1"></main>
+
+<section class="final" id="final"></section>
+
+<section class="out">
+  <h2>Fuera de la lista</h2>
+  <p>Todo esto es de Marvel, pero no forma parte de la historia del UCM, o Marvel no lo cuenta en su cronología oficial. Si te pica la curiosidad, adelante: no te vas a perder nada de la trama.</p>
+  <ul id="outList"></ul>
+</section>
+
+<div class="tools">
+  <button class="ghost" id="exp">Llevar progreso a otro dispositivo</button>
+  <button class="ghost" id="imp">Recuperar progreso</button>
+  <button class="ghost" id="embBtn">Guardar copia con los pósteres dentro</button>
+  <label class="chk" style="margin-left:4px"><input type="checkbox" id="esPost"> Pósteres en español cuando los haya</label>
+  <button class="ghost danger" id="reset" style="margin-left:auto">Borrar todo lo marcado</button>
+</div>
+<p class="foot">Orden cronológico basado en la línea temporal oficial de Marvel en Disney+; los universos de Sony y Fox, que van por libre, aparecen como desvíos justo antes de donde el UCM los necesita. Títulos de su estreno en España; fechas del estreno original en EE. UU.; duraciones aproximadas, y en las series, la suma de sus episodios. Los resúmenes con destripes cubren hasta Endgame y solo se abren solos en lo que marcas como visto. «Pósteres en español» usa los carteles en castellano de TMDB: algunos pueden ser de la edición latinoamericana. Los pósteres se cargan de TMDB al abrir la página en el navegador con internet; las vistas previas de algunas apps los bloquean. «Guardar copia con los pósteres dentro» descarga otra versión de este archivo que los lleva incluidos: funciona sin conexión y en cualquier sitio, y es la buena para pasársela a otra persona (no lleva tu progreso). Pósteres, títulos de episodios y duraciones: <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a>. Esta guía usa datos de TMDB, pero TMDB no la avala ni la certifica. Datos revisados el 20 de diciembre de 2026. Guía no oficial hecha por un fan.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastAct" hidden></button></div>
+
+<dialog class="ficha" id="ficha" aria-label="Ficha"><div class="fx" id="fx"></div></dialog>
+
+<dialog class="sm" id="dlgExp" aria-labelledby="dlgExpT"><div class="dlg">
+  <h2 id="dlgExpT">Llevar tu progreso</h2>
+  <p id="expHint">Copia el código y pégalo en «Recuperar progreso» en el otro navegador o dispositivo.</p>
+  <textarea id="expCode" readonly rows="4" aria-label="Código de progreso"></textarea>
+  <div class="btns"><button class="ghost" data-close>Cerrar</button><button class="ghost" id="cpLink">Copiar enlace</button><button class="btn" id="cpCode">Copiar código</button></div>
+</div></dialog>
+<dialog class="sm" id="dlgImp" aria-labelledby="dlgImpT"><div class="dlg">
+  <h2 id="dlgImpT">Recuperar progreso</h2>
+  <p id="impMsg"></p>
+  <textarea id="impCode" rows="4" placeholder="MO1:… (también vale un código antiguo RD2: o RD3:)" aria-label="Pega aquí el código o el enlace"></textarea>
+  <p class="err" id="impErr" hidden>Ese código no es válido.</p>
+  <div class="btns"><button class="ghost" data-close>Cancelar</button><button class="btn" id="impGo">Importar</button></div>
+</div></dialog>
+<dialog class="sm" id="dlgAsk" aria-labelledby="dlgAskT"><div class="dlg">
+  <h2 id="dlgAskT">¿Borrar todo lo marcado?</h2>
+  <p>Se quitarán todas las marcas y fechas de este navegador (las notas se quedan). Podrás deshacerlo justo después.</p>
+  <div class="btns"><button class="ghost" data-close>Cancelar</button><button class="btn danger" id="askOk">Borrar</button></div>
+</div></dialog>
+
+<script id="emb" type="application/json">{}</script>
+<script>
+const TM={"cap1":["m",1771,"vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg","82ucHZ4ioVGiweT1XMl1mUZaodq.jpg"],"capmarvel":["m",299537,"AtsgWhDnHTq68L0lLsUrCnM7TjG.jpg","5SPa7dZ85p54xa7E9tHRmfKq5ce.jpg"],"im1":["m",1726,"78lPtwv72eTNqFW9COBYI0dWDJa.jpg","bFj7XRg5avQDvuvWaag3IttjEAw.jpg"],"im2":["m",10138,"6WBeq4fCfn7AN0o21W9qNcRF2l9.jpg","ayyJVOV5I4MGjti7nIHC3mVCagR.jpg"],"hulk":["m",1724,"gKzYx79y0AQTL4UAk1cBQJ3nvrm.jpg","p4NYZXVtgKf6aiH65QzzkUVJcsd.jpg"],"thor1":["m",10195,"prSfAi1xGrhLQNxVSUFh61xQ4Qy.jpg","qFAVW4XJaxhj7PcpiUI5hhO9bOX.jpg"],"av1":["m",24428,"RYMX2wcKCBAr24UyPD7xwmjaTn.jpg","ugX4WZJO3jEvTOerctAWJLinujo.jpg"],"oneshots":["m",119569,"hnSxG8clwLuAXEkp9emc8HCUcHD.jpg","gaBttAB2dJWJJCtUdIC6CNof6O3.jpg"],"im3":["m",68721,"qhPtAc1TKbMPqNvcdXSOn9Bn7hZ.jpg","ky38H2S7bWVl46OtAH5kJv6pYAw.jpg"],"thor2":["m",76338,"wp6OxE4poJ4G7c0U2ZIXasTSMR7.jpg","gPAmH41VpK5UPaNhAiNJePzrL8z.jpg"],"cap2":["m",100402,"tVFRpFw3xTedgPGqxW0AOI8Qhh0.jpg","6QBRnyvJHD7slOlX6aukvMwcEu.jpg"],"gotg1":["m",118340,"r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg","lGR9yjcPctrIxNrnGBiXlEbM6nT.jpg"],"gotg2":["m",283995,"y4MBh0EjBlMuOzv9axM4qJlmhzz.jpg","kdg6Y06jfq9FV7qknWNcKLYtBJn.jpg"],"av2":["m",99861,"4ssDuvEDkSArWEdyBl2X5EHvYKU.jpg","71wSx6MQm8EbMNDi3vVaD8nD9SL.jpg"],"antman1":["m",102899,"rQRnQfUl3kfp78nCWq8Ks04vnq1.jpg","zwuE28gSXlLFLgueqMe9b7xKy1f.jpg"],"cap3":["m",271110,"rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg","jPPy7tCfglppQo6J9nGwU6UmJ8X.jpg"],"bw":["m",497698,"qAZ0pzat24kLdO3o8ejmbLxyOac.jpg","oggEsESyLjVGD7jbIdBfa2hFUrx.jpg"],"bp1":["m",284054,"uxzzxijgPIY7slzFvMotPv8wjKA.jpg","lAPzezdc5E6DFnttJwCWXZ9A9C6.jpg"],"spm1":["m",315635,"c24sv2weTHPsmDa7jEMN0m2P3RT.jpg","bRl6C6FwzTndk0MBGZZ68nRFlw3.jpg"],"ds1":["m",284052,"xf8PbyQcR5ucXErmZNzdKR0s8ya.jpg","wJEZI3PWyMW7qcW6n9jyCh7Cclf.jpg"],"antman2":["m",363088,"cFQEO687n1K6umXbInzocxcnAQz.jpg","bvYI6i9lQ3bsup9PgnMF3YYr8ZR.jpg"],"thor3":["m",284053,"rzRwTcFvttcN1ZpX2xv4j3tSdJu.jpg","pGtkLdk4rnF2A3Yz2BHiTgRwMU4.jpg"],"av3":["m",299536,"7WsyChQLEftFiDOVTGkv3hFpyyt.jpg","ksBQ4oHQDdJwND8H90ay8CbMihU.jpg"],"av4":["m",299534,"jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg","br6krBFpaYmCSglLBWRuhui7tPc.jpg"],"shangchi":["m",566525,"9f2Q0U3IOsLgrI2HkvldwSABZy5.jpg","lE8Pet7FMzOFUBMToH7l7g1XAny.jpg"],"eternals":["m",524434,"lFByFSLV5WDJEv3KabbdAF959F2.jpg","wPZ5n5LlzFFdO5lFJbi2qmaE6w7.jpg"],"spm2":["m",429617,"4q2NNj4S5dG2RLF9CpXsej7yXl.jpg","vcNJAiJCD1VVpyVgjwlHXUM5sIy.jpg"],"spm3":["m",634649,"1g0dhYtq4irTY1GPXvft6k4YLjm.jpg","accAPImdjUwgNgocDNWXCGFEcvL.jpg"],"ds2":["m",453395,"dS7WNjAy8kD3Ad096IlpmKFxzN5.jpg","1w3MlLZPqr2Pm5loQ9h2gJwenMr.jpg"],"thor4":["m",616037,"pIkRyD18kl4FhoCNQuWxWu5cBLM.jpg","z9ajF6E39Hg2pXUofmUYgZHvdX.jpg"],"bp2":["m",505642,"sv1xJUazXeYqALzczSZ3O6nkH75.jpg","mYpT2R7639KvKZ668uoQGS2QNFp.jpg"],"werewolf":["m",894205,"mvIvNKRIJPPS7WSFarFhOAGIVnU.jpg","jCZ92sCQkHv8jHLI9Cz6ETuj0cS.jpg"],"holiday":["m",774752,"8dqXyslZ2hv49Oiob9UjlGSHSTR.jpg","sjAPtPnAyIbYvCPcEsLQfBlL2ho.jpg"],"antman3":["m",640146,"14SLpyaZRyld83ERrxbjvD73D6Q.jpg","lKHy0ntGPdQeFwvNq8gK1D0anEr.jpg"],"gotg3":["m",447365,"r2J02Z2OpNTctfOSN1Ydgii51I3.jpg","6GkKzdNosVAL7UGgwTtCHSxLQ67.jpg"],"marvels":["m",609681,"9GBhzXMFjgcZ3FdR9w3bUMMTps5.jpg","vpuuFM032yiX8tox4L84Wl9MGjG.jpg"],"dpw":["m",533535,"8cdWjvZQUExUUTzyp4t6EDMubfO.jpg","9TFSqghEHrlBMRR63yTx80Orxva.jpg"],"cap4":["m",822119,"pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg","9Tu99GrAAQlqP73CpKRl5H2azjq.jpg"],"tbolts":["m",986056,"hqcexYHbiTBfDIdDWxrxPtVndBX.jpg","yDWU8YyFkPnlVY627QXPvct8bz9.jpg"],"f4":["m",617126,"nf5qaSEvyYSNeFH0YhSs5EsBLX9.jpg","ckfiXWGEMWrUP53cc6QyHijLlhl.jpg"],"punisherolk":["m",1439930,"qQclTgLMDvGBuUBFGHRipxkEwWR.jpg","p1eqHRxfIxfgtDgfjWcpEESeEvF.jpg"],"spm4":["m",969681,"bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg","tluwRNA7k0XfTtDkdLYKX1KOSCJ.jpg"],"doomsday":["m",1003596,"jzPwsojjFStf5lR5Nm07w2hH56G.jpg","7bQczUMnjz8iwxNP9YrmLkfI8od.jpg"],"secretwars":["m",1003598,"f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg",""],"smraimi1":["m",557,"or6XJBVpcEbIkma0V9zshnbEtx4.jpg","bCDaKZLRkrVVtPNyHxUfKvepW1N.jpg"],"smraimi2":["m",558,"aGuvNAaaZuWXYQQ6N2v7DeuP6mB.jpg","tGYrkVuskQKyRZ9WRS6wPTPBJpm.jpg"],"smraimi3":["m",559,"qFmwhVUoUSXjkKRmca5yGDEXBIj.jpg","589rUff9Ai272uMudb9Dn7k88Oa.jpg"],"tasm1":["m",1930,"3zbb5XD0hEA8IpAcUmv1J9Rej3B.jpg","4cw1Vpp68ec518BHiS6gfa3yDoU.jpg"],"tasm2":["m",102382,"bU7nTmvmy0h3VUP01v1T2imgH6N.jpg","A0K1rY3FCQGO5rSH0Ken9GareSA.jpg"],"venom1":["m",335983,"2uNW4WbgBXL25BAbXGLnLqX71Sw.jpg","jMBTJQiHAyGlZR05J2sq5coA6ew.jpg"],"venom2":["m",580489,"pzKsRuKLFmYrW5Q0q8E8G78Tcgo.jpg","b0j9rHYpRML7dKm5xw9e97HTDJF.jpg"],"venom3":["m",912649,"vGXptEdgZIhPg3cGlc7e8sNPC2e.jpg","toZiAd0n0NKhiuHTiGk7kBMmhtG.jpg"],"xmenfc":["m",49538,"hNEokmUke0dazoBhttFN0o3L7Xv.jpg","6ED3G0lpBXRZtEDJD2xVYsqIwxI.jpg"],"xmenorigins":["m",2080,"yj8LbTju1p7CUJg7US2unSBk33s.jpg","k2wFS6LAYDjOdSAtRc1Ey7roB4G.jpg"],"xmen1":["m",36657,"bRDAc4GogyS9ci3ow7UnInOcriN.jpg","aF170xLGytZcC0xeSlSamImgIi4.jpg"],"xmen2":["m",36658,"bst4alFUXCxISwdRUKSMhhkrX1M.jpg","bnZUa8bCq2uz56Jv6Clpcjtvw0V.jpg"],"xmen3":["m",36668,"a2xicU8DpKtRizOHjQLC1JyCSRS.jpg","6FnWDI3mKZhfWv7NznKUFlvSdo0.jpg"],"wolverine2013":["m",76170,"t2wVAcoRlKvEIVSbiYDb8d0QqqS.jpg","xsdBlh5Rg673dRmIblDZchuicWi.jpg"],"dofp":["m",127585,"tYfijzolzgoMOtegh1Y7j2Enorg.jpg","ggb9nmS5alJuA0ll0iU5YHiGbb0.jpg"],"apocalypse":["m",246655,"ikA8UhYdTGpqbatFa93nIf6noSr.jpg","i5ET4lACwrb97sdPzmIThieasOk.jpg"],"darkphoenix":["m",320288,"cCTJPelKGLhALq3r51A9uMonxKj.jpg","rdByKDkfyVuVSrkllzxKYXiZmTd.jpg"],"newmutants":["m",340102,"xiDGcXJTvu1lazFRYip6g1eLt9c.jpg","cNEIc6SbgsNWkzwfw4EuYLqE9Gt.jpg"],"deadpool":["m",293660,"3E53WEZJqP6aM84D8CckXx4pIHw.jpg","3TUYy0XvhPQBhrXJwRIaOoYFOBO.jpg"],"deadpool2":["m",383498,"gyfPKfFYcVW54MoqhYlwwDDIfJR.jpg","84NUrv5kuMUDDlOPqi97KGJMdLm.jpg"],"logan":["m",263115,"fnbjcRDYn6YviCcePDnGdyAkYsB.jpg","d0ktjN9eKww26HhM8or8iUB1I68.jpg"],"blade1":["m",36647,"oWT70TvbsmQaqyphCZpsnQR7R32.jpg","dCsTsFX4PT9wewpKYaddwPHYI3A.jpg"],"blade2":["m",36586,"wAn6VYamKbnOtfyTZ6arVtkMzDv.jpg","4upKg9wQ6P86CjSlqI7wQ3ZM3Dz.jpg"],"blade3":["m",36648,"6f7iXvPOnf83MaLB1JmPzUor1rr.jpg","8GiUVbr73cHe68d4ybpxDbeReZP.jpg"],"dd2003":["m",9480,"oCDBwSkntYamuw8VJIxMRCtDBmi.jpg","jH3EQ7bzb0kFLYRaMb0YNmTs8Iu.jpg"],"elektra":["m",9947,"delKBZg2QeVH2FMdU7YOuZSIG4Q.jpg","tPNM1iP7YS9w4OQsBOChLzbHmBF.jpg"],"f4fox1":["m",9738,"4YMcYEFS8sFuW3soP1HVmgR3cSm.jpg","l3Yk65bVdgiMOMeK6O8aZxEBt5J.jpg"],"f4fox2":["m",1979,"9wRfzTcMyyzkQxVDqBHv8RwuZOv.jpg","pRXgCDTRKEIUy5cySYA4zC5to5B.jpg"],"iamgroot":["t",232125,"3QfQYECgu6DX5UUWCBvv1Fl0BAJ.jpg","285ULt4SlLQiYabsFGzuAv9r8ww.jpg"],"dd1":["t",61889,"zFmJQzl6bFrdpHhDkxXmboyykqD.jpg",""],"dd2":["t",61889,"opHoslNCxkgoCaGhfO66fvCSH83.jpg",""],"dd3":["t",61889,"zH6sgePlr1XX0jSZypbfQmr70Lf.jpg",""],"jj1":["t",38472,"9wwfowgVJDouHQdUsIcNhgbIUlG.jpg","rbLQLeSNhYERJ6Apqx8OILr8xLF.jpg"],"jj2":["t",38472,"tKirVNmDmwYjqehjPpyjr1n3U2F.jpg","sJufY9n3m7hXQBk9ezBrf3FKQ5T.jpg"],"jj3":["t",38472,"dOPx3bj3x6eXYXQJUUIHXvWRSSB.jpg",""],"lc1":["t",62126,"8Z875pkCNeufkTQrHjdPcaHi7NP.jpg",""],"lc2":["t",62126,"quTfV803fGaSADzTeEqCbIZnt9d.jpg",""],"if1":["t",62127,"usGfoL4RfX15f1sQcX3Sgw4YRf4.jpg",""],"if2":["t",62127,"vXYvfCWvz5W0rErCpNIq09urhzW.jpg",""],"defenders":["t",62285,"4COAMPA6LPkPBd1xdm9paN4LCD8.jpg",""],"pun1":["t",67178,"dOkJ6TJKQjsz2XwXyp2VYpkeE5g.jpg",""],"pun2":["t",67178,"agNYq5XZnGfmYetUMyyM2RdPY70.jpg",""],"loki1":["t",84958,"8uVqe9ThcuYVNdh4O0kuijIWMLL.jpg","xKGQ3FLoXObqQ46RgdxMVJvExjO.jpg"],"loki2":["t",84958,"oJdVHUYrjdS2IqiNztVIP4GPB1p.jpg","ksz8uiWczvz1TX28YOYE9WnS9RR.jpg"],"whatif1":["t",91363,"tOpGZLH334to80RVGB4H6Xu0X43.jpg","mTUd7Hl85FTq7Y7J0pGVIxNx9xr.jpg"],"whatif2":["t",91363,"q3SDeBfvn5mNMeHSMBoRhNtv2Bv.jpg","jI7Yddy1ii1xtCnVwinOhJEGD91.jpg"],"whatif3":["t",91363,"fxeYn4Vvo5AZHkotzjQucF4gY2T.jpg","jU5papp3tRvk8tHVugMHQC6uVyX.jpg"],"wandavision":["t",85271,"glKDfE6btIRcVB5zrjspRIs4r52.jpg","j2VeSZ7tncd2p8z1CeMnxbxK76b.jpg"],"fatws":["t",88396,"6kbAMLteGO8yyewYau6bJ683sw7.jpg","kW3vNNeeIDkZ2xoRyWmNkeOK6f1.jpg"],"hawkeye":["t",88329,"ct5pNE5dDHryHLDnxyZPYcqO1sz.jpg","3ZcJetFxd8fwJ1I5xsLHCMTAKQo.jpg"],"echo":["t",122226,"vFyJH630cF68LohVYjQW49074Sy.jpg","1RFLMSnFng8G23zZ1G5Q6lFVRfY.jpg"],"moonknight":["t",92749,"x6FsYvt33846IQnDSFxla9j0RX8.jpg","5AHnvXfW0mtsm047OP54n4pnV0R.jpg"],"msmarvel":["t",92782,"3HWWh92kZbD7odwJX7nKmXNZsYo.jpg","3KzoEdclGwXQH2t2oYZZlw46TvW.jpg"],"shehulk":["t",92783,"5xz2orV8f0usyrfGNshcoXHmiaV.jpg","4ie82rXFa1rAJ9qTWoCvlljglLJ.jpg"],"secretinv":["t",114472,"3rINdUPSy9AklJg74jWHOyUXuZd.jpg","jXLhr96JH5DG6TBM8rx8subMpnE.jpg"],"agatha":["t",138501,"mGsxKwXUjojitRv2E9qMTbxbBRd.jpg","nbkbguUUNWQZygVJKjODyELBQk9.jpg"],"ddba1":["t",202555,"9lLuhV703HGCbnz6FxnqCwIwzAZ.jpg","gbNoR5RnVlcZd4OBK3Q5aZfXjKG.jpg"],"ddba2":["t",202555,"timvsedxh5ce795tsv6EDTZmmXW.jpg","1jcGofudw0M2B9lqNy3GyeOf5uh.jpg"],"ironheart":["t",114471,"dOh6MJpdlQhYpLBhzhNQeYGKTZ5.jpg",""],"eyeswakanda":["t",241388,"yuOfb1MgnaGPa4guzV0n1IFYVGN.jpg","xkMPhwoj0W5Db8EnMnoj1CbmY1W.jpg"],"marvelzombies":["t",138505,"mwKj9ERGFXsWot0nXgQ5yMQf9I7.jpg","5UbrwzZUR5lcoDds2phuahFHHhi.jpg"],"wonderman":["t",198178,"2XSHwBHIvIDPpbcH4ntQIItlThG.jpg",""],"visionquest":["t",213375,"WGyAyBPncfuu8MZhLY9RtfZPM0.jpg","oi9AqvVPEIjuQW3YmoFquoQKllj.jpg"]};
+const EP={"dd1":[["En el ring",53],["Enmascarado y ensangrentado",53],["Un conejo en una tormenta de nieve",53],["En la sangre",53],["Un mundo en llamas",56],["Condenado",49],["Stick",51],["Sombras en el espejo",54],["Hablando del diablo",58],["Nelson contra Murdock",57],["La senda de los justos",59],["Lo que dejamos atrás",60],["Daredevil",56]],"dd2":[["Bang",49],["Perros en la pelea",50],["El orgullo de Nueva York",48],["Centavo y de a diez",60],["Kinbaku",56],["Solo remordimientos",56],["Semper fidelis",57],["Culpable",55],["Siete minutos en el paraíso",60],["El hombre en la caja",53],[".380",56],["La oscuridad al final del túnel",53],["Un día frío en la Cocina del Infierno",59]],"dd3":[["Resurrección",54],["Por favor",50],["Castigo divino",50],["Sorpresa oscura",55],["El partido perfecto",50],["Un viejo conocido",55],["Secuelas",50],["Arriba y abajo",51],["Revelaciones",54],["Karen",47],["Reencuentro",50],["Una última oportunidad",56],["Otra servilleta",54]],"jj1":[["Alias - Noche de chicas",53],["Alias - Síndrome de aplastamiento",52],["Alias - El whisky ayuda",50],["Alias - 99 amigos",52],["Alias - El bocadillo me ha salvado",55],["Alias - ¡Has ganado!",57],["Alias - Los peores pervertidos",52],["Alias - ¿Qué haría Jessica?",57],["Alias - La zona de castigo",55],["Alias - Mil cortes",52],["Alias - Te morirás sin las azules",55],["Alias - Ve cogiendo número",54],["Alias - Sonríe",54]],"jj2":[["Alias - Empiece por el principio",56],["Alias - Extraño accidente",55],["Alias - Única superviviente",50],["Alias - Que Dios ayude al sin techo",53],["Alias - El pulpo",49],["Alias - Cara a cara",54],["Alias - Quiero tu locura",50],["Alias - Cómo nos divertimos",50],["Alias - Tiburón en la bañera, monstruo en la cama",55],["Alias - Chuleta de cerdo",49],["Alias - Tres vidas y contando",47],["Alias - Reza por Patsy",53],["Alias - Campo de juego",52]],"jj3":[["Alias - La hamburguesa perfecta",52],["Alias - De nada",55],["Alias - No tengo bazo",56],["Alias - Servicio de atención al cliente",46],["Alias - Ojalá",53],["Alias - Cara compungida",53],["Alias - El medio wappinger doble",50],["Alias - Cámara amable",44],["Alias - Hoy he hecho una cosa",52],["Alias - Un héroe",50],["Alias - Gata infernal",48],["Alias - Un montón de gusanos",49],["Alias - Todo",51]],"lc1":[["La hora de la verdad",55],["La ley de la calle",59],["¿Quién cargará con ello?",57],["Entra en la cancha",53],["Solo por ganar reputación",52],["Los guardaespaldas son para pringados",54],["Manifiesto",52],["Reventándolo todo",49],["DWYCK",66],["Algo personal",48],["Ahora eres mío",51],["Soliloquio del caos",62],["Ya conoces mi rollo",46]],"lc2":[["Hermano del alma n.º 1",56],["Entrar en vereda",55],["Perder la cabeza",60],["Encuentro físico",54],["Sin cuerpo ni alma",58],["El sótano",64],["Sin parar",56],["Si no es duro, no es bueno",55],["Por el amor de Pete",59],["El principal ingrediente",59],["El creador",56],["No me vaciles",62],["Te rememoran",69]],"if1":[["La nieve se desploma",57],["Halcón de las sombras alza el vuelo",62],["Puñetazo de trueno de cañón",60],["Palma de dragón de los 8 trigramas",54],["Arrancar el loto por debajo de la hoja",57],["Inmortal sale de la cueva",53],["Árbol arrancado de raíz",59],["La bendición de muchas fracturas",55],["Señora de todas las agonías",55],["Tigre negro roba el corazón",57],["Guiar el caballo de vuelta al establo",53],["Bloquear al gran jefe",50],["Dragón juega con fuego",54]],"if2":[["La furia de Iron Fist",57],["Que no arda la ciudad",53],["Secreto mortal...",52],["Objetivo: Iron Fist",53],["El corazón del dragón",55],["El dragón muere al amanecer",51],["La mañana de la tormenta mental",54],["La ciudadela al borde de la venganza",49],["Guerra sin fin",50],["Un duelo de hierro",52]],"defenders":[["La palabra con M",51],["Tremendo derechazo",44],["El peor comportamiento",54],["Dragón real",44],["Todos a cubierto",50],["Cenizas, cenizas",51],["Carne fresca en la cárcel",45],["The Defenders",55]],"pun1":[["3 a.m.",52],["Dos hombres muertos",58],["Kandahar",58],["Suministros",50],["Gunner",56],["La cabra de Judas",56],["En la mira",49],["Acero frío",54],["Este lado hacia el enemigo",55],["La virtud de los depravados",50],["Precaución extrema",53],["Hogar",52],["Memento mori",56]],"pun2":[["Bar de carretera",53],["Lucha o huida",54],["Agitar el agua",51],["Cicatrices",57],["El juego",51],["Nakazat",56],["Un mal día",51],["El protector de mi hermano",48],["Una jodienda",57],["Corazón sombrío",47],["El abismo",54],["Rumbo de colisión",49],["El torbellino",57]],"whatif1":[["¿Qué pasaría si... la Capitana Carter fuera la primera vengadora?",36],["¿Qué pasaría si... T'Challa se convirtiera en Star-Lord?",37],["¿Qué pasaría si... el mundo perdiera a sus héroes más poderosos?",35],["¿Qué pasaría si... el Doctor Strange perdiera el corazón en lugar de las manos?",38],["¿Qué pasaría si... hubiera zombis?",34],["¿Qué pasaría si... Killmonger rescatara a Tony Stark?",36],["¿Qué pasaría si... Thor fuera hijo único?",38],["¿Qué pasaría si... Ultrón ganara?",32],["¿Qué pasaría si... el Vigilante rompiera su juramento?",37]],"whatif2":[["¿Qué pasaría si... Nebula se uniera al Nova Corps?",31],["¿Qué pasaría si... Peter Quill atacara a los héroes más poderosos de la Tierra?",32],["¿Qué pasaría si... Happy Hogan salvara la Navidad?",29],["¿Qué pasaría si... Iron Man chocara contra el Gran Maestro?",34],["¿Qué pasaría si... la Capitana Carter luchara contra el Hydra Stomper?",33],["¿Qué pasaría si... Kahhori reformara el mundo?",34],["¿Qué pasaría si... Hela encontrara los Diez Anillos?",31],["¿Qué pasaría si... los Vengadores se reunieran en 1602?",32],["¿Qué pasaría si... Strange Supremo interviniera?",33]],"whatif3":[["¿Qué pasaría si... Hulk se enfrentase a los Mecha Vengadores?",31],["¿Qué pasaría si... Agatha fuese a Hollywood?",30],["¿Qué pasaría si... el Guardián Rojo detuviese al Soldado de Invierno?",33],["¿Qué pasaría si... se casase Howard el Pato?",32],["¿Qué pasaría si... el Surgimiento destruyese la Tierra?",33],["¿Qué pasaría si... fuese 1872?",32],["¿Qué pasaría si... desapareciese el Vigilante?",28],["¿Qué pasaría si...?",34]],"echo":[["Chafa",51],["Lowak",41],["Tuklo",44],["Taloa",40],["Maya",37]],"moonknight":[["El problema del pececito",48],["Invoca el traje",53],["Un tipo afable",53],["La tumba",54],["Asilo",50],["Dioses y monstruos",44]],"msmarvel":[["La Generación Por Qué",50],["Pillada",52],["Destinada",48],["En cólera",48],["Una y otra vez",41],["Atípica",50]],"shehulk":[["Una ira normal",38],["Derecho Sobrehumano",31],["El pueblo contra Emil Blonsky",35],["¿Esto no es magia de verdad?",37],["Malota, verdosa y, en vaqueros, una diosa",31],["Solo Jen",31],["El retiro",35],["A croar y a por todas",36],["¿De quién es esta serie?",35]],"secretinv":[["Resurrección",55],["Promesas",56],["Traicionado",42],["Amado",36],["Cosecha",37],["Hogar",36]],"agatha":[["Encontrad la Senda",42],["El círculo abrirá la puerta al más allá",44],["Innumerables pruebas hay",39],["Tú, mientras tanto, escucha el canto",44],["Las tinieblas hoy despiertan",32],["Un guía espiritual",50],["La muerte me guiará",37],["Sígueme hasta el fin. La gloria aguarda allí",49],["La triple Diosa",42]],"ddba1":[["Media hora en el cielo",61],["Apariencias",50],["En su seno",47],["Sic Semper Systema",55],["Con intereses",42],["Exceso de fuerza",45],["Por amor al arte",43],["La isla de la alegría",52],["Directo al infierno",60]],"ddba2":[["El Northern Star",53],["Apuntar alto",49],["La balanza y la espada",50],["Guantes fuera",54],["La voluntad de Dios",53],["Réquiem",52],["La aborrecible oscuridad",48],["La Cruz del Sur",54]],"ironheart":[["Llévame a casa",44],["¿Puede ponerse en pie la auténtica Natalie?",50],["Corremos peligro, tía",56],["Magia mala",53],["El karma es un fallo",60],["El pasado es el pasado",42]],"eyeswakanda":[["La guarida del león",32],["Leyendas y mentiras",32],["Perdido y encontrado",31],["La última Pantera",30]],"marvelzombies":[["Episodio 1",38],["Episodio 2",34],["Episodio 3",33],["Episodio 4",32]],"wonderman":[["Sesión matinal",35],["Prueba grabada",34],["Pacoima",34],["El Hombre Puerta",32],["Vídeo encontrado",26],["Segunda prueba",36],["Kathy Friedman",35],["Yucca Valley",35]],"hawkeye":[["Jamás conozcas a tus héroes",51],["El escondite",52],["Ecos",44],["Compañeros, ¿no?",42],["Ronin",46],["¿Conque es Navidad?",62]]};
+/* Niveles: R imprescindible · A clave · V recomendada · Z complementaria · G opcional
+   k: peli | serie | esp | par · fr: frase · d: de qué va · key: por qué importa
+   pre: antes de verla · no: para en los créditos · si: quédate · rec: recuerda · ver: versión recomendada · info: notas
+   sp / pt: resumen con destripes (solo se abre en lo visto) */
+const S1=[
+{h:"Los orígenes",y:"1942–2012",intro:"De la Segunda Guerra Mundial a la batalla de Nueva York: Steve se congela en 1945, Tony se pone la armadura, Thor cae en la Tierra y Loki trae un ejército. Así nace el primer equipo de Vengadores. Ojo: en Capitana Marvel hay una escena que toca dejar para más tarde.",items:[
+{id:"cap1",k:"peli",t:"Capitán América: El primer vengador",o:"Captain America: The First Avenger",y:2011,f:"22 jul 2011",m:124,p:"Fase 1",i:"R",
+ fr:"Un chaval enclenque de Brooklyn, un suero y una guerra que no puede perder.",
+ d:"En plena Segunda Guerra Mundial, Steve Rogers, demasiado débil para alistarse, se presenta voluntario a un experimento que lo convierte en supersoldado. Su misión: frenar a Hydra, que quiere aprovechar el poder de un misterioso objeto de origen cósmico, el Teseracto.",
+ key:"Aparecen el Teseracto, el hilo que une toda la primera etapa, Bucky Barnes y Peggy Carter. Casi todo lo que viene tira de aquí.",
+ si:"Escena poscréditos: un adelanto de Los Vengadores.",
+ rec:"Quédate con el nombre de Hydra: no es la última vez que lo oyes.",
+ sp:"El doctor Erskine convierte a Steve en supersoldado y muere asesinado por un espía de Hydra justo después. Steve pasa de mascota de propaganda a héroe al rescatar a Bucky y a otros prisioneros, y con los Comandos Aulladores desmantela Hydra base a base. Bucky cae de un tren en marcha y se le da por muerto. En el asalto final, Cráneo Rojo coge el Teseracto con las manos y desaparece en un haz de luz. Para que el avión cargado de bombas no llegue a Nueva York, Steve lo estrella en el Ártico mientras habla por radio con Peggy y queda con ella para un baile que nunca llega.",
+ pt:"Howard Stark rescata el Teseracto del océano mientras busca a Steve. Steve despierta en Nueva York 70 años después: todos los que conocía son mayores o están muertos, y Nick Furia le espera."},
+{id:"capmarvel",k:"peli",t:"Capitana Marvel",o:"Captain Marvel",y:2019,f:"8 mar 2019",m:123,p:"Fase 3",i:"A",
+ fr:"Años 90, una guerrera alienígena sin memoria y un joven Nick Furia con dos ojos.",
+ d:"En 1995, una guerrera del imperio kree se estrella en la Tierra y empieza a recordar una vida anterior como piloto. Mientras una guerra entre alienígenas llega al planeta, descubre quién es en realidad.",
+ key:"Explica de dónde sale la Iniciativa Vengadores y qué fue del Teseracto durante décadas. Y presenta a la heroína más poderosa del grupo.",
+ no:"Salta la escena de mitad de créditos: ocurre después de Infinity War. Te la recuerdo cuando toque.",si:"La escena del final de los créditos sí.",
+ info:"Transcurre en 1995, por eso va aquí aunque se estrenó en 2019.",
+ sp:"Vers descubre que en realidad es Carol Danvers, una piloto de la Fuerza Aérea. Seis años antes, la científica Wendy Lawson, que era una kree rebelde llamada Mar-Vell, probaba un motor alimentado con el Teseracto; Carol lo destruyó y absorbió su energía. Los kree le borraron la memoria y la usaron como arma. Los skrulls, que le habían vendido como enemigos, resultan ser refugiados que huyen de los kree. Carol rompe el control kree, desata todo su poder, derrota a su mentor Yon-Rogg y se va al espacio a buscar un hogar para los skrulls. Furia pierde el ojo por el arañazo de Goose, una flerken que se había tragado el Teseracto.",
+ pt:"Es 1995. Furia le da forma a la Iniciativa Vengadores con el nombre del avión de Carol y se queda con un busca para llamarla solo si hay una emergencia de verdad. En la escena final, Goose escupe el Teseracto sobre su mesa: así acaba en S.H.I.E.L.D."},
+{id:"im1",k:"peli",t:"Iron Man",o:"Iron Man",y:2008,f:"2 may 2008",m:126,p:"Fase 1",i:"R",
+ fr:"Un millonario que vende armas, una cueva y una caja de chatarra.",
+ d:"Tony Stark, genio, millonario y fabricante de armas, es secuestrado y obligado a construir un misil. En su lugar fabrica una armadura para escapar y, de vuelta en casa, decide cambiar de vida.",
+ key:"El punto de partida de todo. El tono, el humor y la forma de enlazar películas del UCM nacen aquí.",
+ si:"Escena poscréditos: arranca la Iniciativa Vengadores.",
+ sp:"Los Diez Anillos secuestran a Tony en Afganistán. Con Yinsen, otro prisionero, construye un reactor en miniatura que le mantiene la metralla lejos del corazón y una armadura con la que escapa; Yinsen muere cubriéndole. De vuelta, Tony cierra la división de armas de Stark Industries y perfecciona la armadura. Descubre que su socio Obadiah Stane vendía armas a los terroristas y había encargado su secuestro. Stane le roba el reactor y se fabrica su propia armadura gigante, y Tony lo derrota con ayuda de Pepper. En la rueda de prensa se salta la coartada y dice «Yo soy Iron Man».",
+ pt:"El mundo sabe quién es Iron Man. En la poscréditos, Nick Furia le visita para hablarle de la Iniciativa Vengadores."},
+{id:"im2",k:"peli",t:"Iron Man 2",o:"Iron Man 2",y:2010,f:"7 may 2010",m:124,p:"Fase 1",i:"V",
+ fr:"Todo el mundo quiere la armadura. Y el reactor que lo mantiene vivo lo está envenenando.",
+ d:"Ahora que el mundo sabe que es Iron Man, Tony recibe presiones para entregar su armadura al gobierno mientras el reactor de su pecho lo está matando poco a poco. Un enemigo ligado al pasado de su padre ataca con su misma tecnología.",
+ key:"Presenta a Natasha Romanoff y a War Machine, y S.H.I.E.L.D. empieza a vigilar a los futuros Vengadores.",
+ si:"Escena poscréditos: enlaza directamente con Thor.",
+ info:"El coronel Rhodes, el amigo de Tony, cambia de actor respecto a Iron Man. Es el mismo personaje.",
+ sp:"El paladio del reactor envenena a Tony y se vuelve autodestructivo. Ivan Vanko, hijo de un científico al que Howard Stark apartó, ataca con látigos eléctricos y se alía con Justin Hammer, rival de Stark. Natasha Romanoff, infiltrada como asistente de Tony, y Furia le dan los archivos de su padre: en la maqueta de la Expo de Howard está escondido un elemento nuevo que sustituye al paladio. Rhodey se lleva una armadura y se convierte en War Machine, y juntos derrotan a los drones de Vanko.",
+ pt:"Tony está curado y Pepper dirige la empresa. S.H.I.E.L.D. lo quiere como asesor, no como Vengador. En la poscréditos, Coulson encuentra un martillo en Nuevo México."},
+{id:"hulk",k:"peli",t:"El increíble Hulk",o:"The Incredible Hulk",y:2008,f:"13 jun 2008",m:112,p:"Fase 1",i:"V",
+ fr:"Un científico a la fuga con un monstruo dentro y un ejército pisándole los talones.",
+ d:"Bruce Banner vive escondido en Brasil buscando una cura para lo que lo convierte en Hulk, mientras el ejército lo persigue para usarlo como arma.",
+ key:"Su perseguidor, el general Ross, tendrá mucho peso años después, y otro de sus personajes vuelve en Capitán América: Brave New World.",
+ info:["Bruce Banner cambia de actor: aquí es Edward Norton y, desde Los Vengadores, Mark Ruffalo. Es el mismo personaje.","No tiene escena tras los créditos: el cameo sorpresa es la última escena de la película, justo antes.","Ocurre casi a la vez que Iron Man 2 y Thor."],
+ sp:"Bruce busca una cura con ayuda de un científico anónimo, «Mr. Blue», que resulta ser Samuel Sterns. El general Ross lo persigue con Emil Blonsky, un soldado que se inyecta una versión del suero de supersoldado y después la sangre de Bruce, y se convierte en la Abominación. Bruce acepta saltar desde un helicóptero para volver a ser Hulk y lo frena en Harlem, delante de Betty Ross. Durante el caos, una gota de sangre de Bruce cae en una herida de la cabeza de Sterns, que empieza a transformarse.",
+ pt:"Bruce vuelve a esconderse, esta vez empezando a controlar el cambio. Al final, Tony Stark visita a Ross en un bar para hablarle de un equipo que están formando."},
+{id:"thor1",k:"peli",t:"Thor",o:"Thor",y:2011,f:"6 may 2011",m:115,p:"Fase 1",i:"R",
+ fr:"Un dios arrogante, desterrado a un pueblo de Nuevo México sin su martillo.",
+ d:"El impulsivo heredero de Asgard provoca una guerra y su padre, Odín, lo destierra a la Tierra sin poderes. Mientras aprende humildad, su hermano Loki conspira por el trono.",
+ key:"Abre la parte cósmica del UCM y presenta a Thor y, sobre todo, a Loki, uno de los personajes más importantes de toda la saga.",
+ si:"Escena poscréditos: el Teseracto entra en juego y prepara Los Vengadores.",
+ sp:"Thor ataca Jotunheim, el reino de los gigantes de hielo, y Odín le quita los poderes, lanza el Mjölnir a la Tierra y lo destierra a Nuevo México, donde conoce a la científica Jane Foster. Loki descubre que es adoptado: en realidad es hijo de Laufey, el rey de los gigantes de hielo. Aprovecha que Odín cae en un sueño profundo para quedarse el trono y manda al Destructor a matar a Thor. Thor se ofrece a cambio de los humanos, demuestra que es digno, recupera el martillo y vuelve a Asgard. Para frenar el plan de Loki de aniquilar Jotunheim, destruye el Bifrost. Loki se suelta y cae al vacío.",
+ pt:"Sin puente, Thor queda separado de Jane. Loki ha sobrevivido: en la poscréditos, Furia enseña el Teseracto al científico Erik Selvig, al que Loki ya controla."},
+{id:"av1",k:"peli",t:"Los Vengadores",o:"The Avengers",y:2012,f:"4 may 2012",m:143,p:"Fase 1",i:"R",
+ fr:"Seis héroes que no se soportan contra un dios con un ejército prestado.",
+ d:"Loki roba el Teseracto para abrir un portal y traer un ejército alienígena a la Tierra. Nick Furia reúne a los héroes más poderosos, que primero tendrán que aprender a no pelearse entre ellos.",
+ key:"La batalla de Nueva York cambia el mundo para siempre y su huella se nota en casi todo lo que viene después.",
+ si:"Mira las dos escenas: en la de mitad de créditos asoma por primera vez el gran villano de la saga; la del final es un momento de humor.",
+ sp:"Loki llega con un cetro que controla mentes, y que esconde la Gema de la Mente, y con un ejército chitauri prestado por un ser misterioso. Roba el Teseracto y pone a su servicio a Clint Barton y a Selvig. Furia reúne a Tony, Steve, Thor, Natasha y Bruce. Loki se deja capturar para dividirlos dentro del helitransporte, desata a Hulk y mata a Coulson, cuya muerte une por fin al equipo. En la batalla de Nueva York, Tony desvía un misil nuclear a través del portal y casi muere al otro lado.",
+ pt:"El mundo sabe que no está solo en el universo. Thor se lleva a Loki y el Teseracto a Asgard, y cada Vengador sigue su camino. Thanos, el que prestó el ejército, ya ha puesto los ojos en la Tierra."},
+{id:"oneshots",k:"esp",t:"Marvel One-Shots",o:"Marvel One-Shots",y:2011,f:"13 sep 2011",m:60,p:"Fase 1 y 2",i:"G",u:"5 cortos",
+ fr:"Cinco cortos de los extras del Blu-ray que rellenan huecos entre películas.",
+ d:"Agentes de S.H.I.E.L.D. en misiones pequeñas, Peggy Carter después de la guerra y un viejo conocido de Iron Man 3 en la cárcel.",
+ key:"Detalles sueltos; ninguno es necesario para entender nada.",
+ eps:["The Consultant","A Funny Thing Happened on the Way to Thor's Hammer","Item 47","Agent Carter","All Hail the King"],epm:[4,4,12,15,14],
+ info:"Cada corto encaja tras su película: los dos primeros, tras Thor; Item 47, tras Los Vengadores; Agent Carter, tras El primer vengador; All Hail the King, tras Iron Man 3."}
+]},
+{h:"Después de Nueva York",y:"2012–2015",ik:"Cada héroe por su lado tras Nueva York. S.H.I.E.L.D. se hunde desde dentro, aparecen nuevas Gemas del Infinito y Ultrón obliga a reunir al equipo, que acaba más tocado de lo que parece.",intro:"Cada héroe por su lado tras Nueva York. S.H.I.E.L.D. se hunde desde dentro, aparecen nuevas Gemas del Infinito y, a pie de calle, Hell's Kitchen tiene su propio justiciero. Ultrón obliga a reunir al equipo, que acaba más tocado de lo que parece.",items:[
+{id:"im3",k:"peli",t:"Iron Man 3",o:"Iron Man 3",y:2013,f:"3 may 2013",m:130,p:"Fase 2",i:"V",
+ fr:"Tony no duerme, no para de fabricar armaduras y alguien le ha declarado la guerra.",
+ d:"Tony sufre ataques de ansiedad tras la batalla de Nueva York. Cuando un terrorista conocido como el Mandarín destruye su casa, tiene que arreglárselas casi sin armaduras.",
+ key:"Muestra la huella que la invasión ha dejado en los héroes, y presenta a un personaje que vuelve en Shang-Chi y en Wonder Man.",
+ si:"Escena poscréditos: un momento de humor con un viejo conocido.",
+ info:"Transcurre en las Navidades de 2012.",
+ sp:"Tony no duerme y fabrica armaduras sin parar. Aldrich Killian, un científico al que despreció años atrás, ha creado el Extremis, un virus que regenera el cuerpo y puede hacerlo estallar, y usa a un actor, Trevor Slattery, como falso Mandarín para tapar sus explosiones. Tras perder su casa, Tony sobrevive a base de ingenio, rescata al presidente y salva a Pepper, a quien Killian había inyectado Extremis. Al final destruye todas sus armaduras, se opera para quitarse la metralla y tira el viejo reactor al mar.",
+ pt:"Tony ya no depende del reactor, pero sigue siendo Iron Man. La poscréditos revela que le estaba contando todo esto a Bruce, que se ha quedado dormido."},
+{id:"thor2",k:"peli",t:"Thor: El mundo oscuro",o:"Thor: The Dark World",y:2013,f:"8 nov 2013",m:112,p:"Fase 2",i:"V",
+ fr:"Los nueve reinos se alinean, despiertan los elfos oscuros y Thor necesita a Loki.",
+ d:"Una fuerza ancestral, el Éter, despierta a los elfos oscuros, que quieren sumir el universo en tinieblas. Thor necesita la ayuda del único en quien no confía: su hermano Loki.",
+ key:"El Éter es una de las Gemas del Infinito, y lo que pasa en Asgard pesa mucho más adelante.",
+ si:"Mira las dos escenas: la de mitad de créditos conecta con Guardianes de la Galaxia.",
+ sp:"Jane encuentra por accidente el Éter y lo absorbe. Malekith y sus elfos oscuros lo quieren para apagar el universo y atacan Asgard, donde matan a Frigga, la madre de Thor y Loki. Thor saca a Loki de la cárcel para escapar con Jane; Loki parece morir defendiéndole. Thor derrota a Malekith en Londres durante la Convergencia, cuando los nueve reinos se alinean. En el último plano, Odín resulta ser Loki disfrazado.",
+ pt:"Thor renuncia al trono para estar en la Tierra con Jane, sin saber que Loki gobierna Asgard. Sif y Volstagg dejan el Éter al Coleccionista porque no conviene guardar dos Gemas juntas (el Teseracto ya está en Asgard)."},
+{id:"cap2",k:"peli",t:"Capitán América: El soldado de invierno",o:"Captain America: The Winter Soldier",y:2014,f:"4 abr 2014",m:136,p:"Fase 2",i:"R",
+ fr:"Un thriller de espías: no te fíes de nadie, ni siquiera de los tuyos.",
+ d:"Steve trabaja para S.H.I.E.L.D. hasta que descubre una conspiración que lo convierte en fugitivo, perseguido por un asesino legendario del que nadie sabe nada.",
+ key:"Cambia por completo el tablero, presenta a Sam Wilson y siembra el conflicto que estalla en Civil War. Para muchos, la mejor del UCM.",
+ si:"Mira las dos escenas: la de mitad de créditos enlaza con La era de Ultrón.",
+ sp:"Furia sufre un atentado y se le da por muerto. Steve y Natasha descubren que Hydra lleva creciendo dentro de S.H.I.E.L.D. desde su fundación, dirigida por Alexander Pierce, y que planea usar tres helitransportes del Proyecto Insight para eliminar a millones de personas que considera una amenaza. El Soldado de Invierno es Bucky, al que Hydra borró la mente. Con Sam Wilson (Falcon), Steve y Natasha derriban los helitransportes. Steve se niega a pelear con Bucky, que acaba sacándolo del río y desaparece. Natasha filtra todos los secretos de S.H.I.E.L.D. y Hydra en internet.",
+ pt:"S.H.I.E.L.D. ya no existe y Furia, vivo, pasa a la clandestinidad. Steve y Sam salen a buscar a Bucky. En la escena de mitad de créditos, el barón Strucker tiene el cetro de Loki y a dos gemelos con poderes."},
+{id:"gotg1",k:"peli",t:"Guardianes de la Galaxia",o:"Guardians of the Galaxy",y:2014,f:"1 ago 2014",m:121,p:"Fase 2",i:"A",
+ fr:"Un ladrón, una asesina, un mapache, un árbol y un tío muy literal. Y una cinta de los 70.",
+ d:"Peter Quill, un ladrón criado en el espacio, roba un orbe que todo el mundo quiere y acaba formando equipo con cuatro inadaptados para evitar que caiga en malas manos.",
+ key:"Por primera vez se explica qué son las Gemas del Infinito, y conoces a Gamora, que tiene un padre muy particular.",
+ si:"Mira las dos escenas: Groot bailando a mitad de créditos y un cameo cómico al final. Ninguna importa para la trama.",
+ sp:"El orbe guarda la Gema del Poder. Peter se cruza con Gamora, hija adoptiva de Thanos, con Rocket y Groot, y con Drax, que quiere vengarse de Ronan; acaban todos en la misma cárcel y escapan juntos. Ronan, un fanático kree que trabajaba para Thanos, se queda la Gema, traiciona a Thanos y la usa para destruir Xandar. Groot se sacrifica para salvarlos, y los cinco agarran juntos la Gema para destruir a Ronan; Peter aguanta el contacto porque es medio alienígena.",
+ pt:"La Gema del Poder queda custodiada en Xandar. De una ramita de Groot nace un Groot bebé. Los Guardianes ya son un equipo."},
+{id:"gotg2",k:"peli",t:"Guardianes de la Galaxia Vol. 2",o:"Guardians of the Galaxy Vol. 2",y:2017,f:"5 may 2017",m:136,p:"Fase 3",i:"V",
+ fr:"Peter Quill conoce por fin a su padre. Y su padre es, literalmente, un planeta.",
+ d:"Los Guardianes huyen de una raza alienígena a la que han ofendido, y Peter conoce por fin a su padre, un ser tan poderoso como misterioso.",
+ key:"Cierra el origen de Peter Quill y convierte al grupo en una familia.",
+ si:"Tiene cinco escenas repartidas por los créditos; puedes verlas todas.",
+ info:"Transcurre pocos meses después de la primera, por eso va aquí aunque se estrenó en 2017.",
+ sp:"El padre de Peter es Ego, un Celestial: un planeta viviente que plantó semillas en miles de mundos para absorberlos, y que le provocó el tumor a la madre de Peter. Quería usar a su hijo como batería. Peter lo destruye y pierde sus poderes. Yondu, que lo secuestró de niño precisamente para salvarle de Ego, muere rescatándolo. Gamora y su hermana Nebula empiezan a reconciliarse y Mantis se une al grupo.",
+ pt:"Peter asume que Yondu era su verdadero padre, y los Guardianes son ya una familia."},
+{id:"iamgroot",k:"esp",t:"Yo soy Groot",o:"I Am Groot",y:2022,f:"10 ago 2022",m:45,p:"Animación",i:"G",u:"2 temporadas de cortos",
+ fr:"Cortos sin diálogos de un Groot pequeñajo y muy travieso.",
+ d:"Cortos de animación sin diálogos sobre las travesuras de Groot cuando aún es pequeño.",
+ key:"Puro entretenimiento; no afecta a la trama.",
+ eps:["Temporada 1","Temporada 2"],epl:"Temporadas",epm:[20,25]},
+{id:"dd1",k:"serie",t:"Daredevil, temporada 1",o:"Marvel's Daredevil",y:2015,f:"10 abr 2015",m:690,p:"Netflix",i:"Z",br:"hk",
+ fr:"Abogado de día, justiciero ciego de noche. Y un capo que quiere quedarse con la ciudad.",
+ d:"Matt Murdock, abogado ciego de Hell's Kitchen, combate de noche el crimen que asfixia su barrio mientras Wilson Fisk intenta hacerse con Nueva York a su manera.",
+ key:"La base de todo el rincón callejero del UCM, que sigue hasta hoy en Daredevil: Born Again.",
+ info:["Serie de Netflix, hoy en Disney+ y dentro de la cronología oficial de Marvel. Más adulta y violenta que las películas.","Las de Netflix son largas: tómatelas como un plato aparte y a tu ritmo."]},
+{id:"jj1",k:"serie",t:"Jessica Jones, temporada 1",o:"Marvel's Jessica Jones",y:2015,f:"20 nov 2015",m:676,p:"Netflix",i:"G",br:"hk",
+ fr:"Una detective con superfuerza, demasiado whisky y un pasado que vuelve a por ella.",
+ d:"Jessica Jones, detective privada con superfuerza, intenta rehacer su vida en Nueva York hasta que reaparece el hombre que la tuvo controlada.",
+ key:"Thriller psicológico con uno de los mejores villanos de Marvel. Jessica vuelve en Daredevil: Born Again, temporada 2.",
+ info:"Presenta a Luke Cage antes de su propia serie."},
+{id:"av2",k:"peli",t:"Vengadores: La era de Ultrón",o:"Avengers: Age of Ultron",y:2015,f:"1 may 2015",m:141,p:"Fase 2",i:"R",
+ fr:"Tony quería un escudo para proteger la Tierra. Le salió un robot con ideas propias.",
+ d:"Tony intenta crear un escudo que proteja la Tierra para siempre, pero da vida a Ultrón, una inteligencia artificial que decide que la humanidad es el problema.",
+ key:"Presenta a Wanda y a Visión, y las consecuencias de su batalla final llevan directamente a Civil War.",
+ si:"Escena de mitad de créditos: alguien se cansa de esperar y decide ponerse manos a la obra.",
+ sp:"Los Vengadores recuperan el cetro de Loki. Tony y Bruce usan la Gema que esconde para crear Ultrón, que decide extinguir a la humanidad. Wanda y Pietro Maximoff, los gemelos que Hydra dotó de poderes con el cetro, se unen primero a Ultrón y después a los Vengadores. Wanda les mete pesadillas en la cabeza y Hulk arrasa Johannesburgo. Nace Visión, con la Gema de la Mente en la frente. Ultrón eleva Sokovia para estrellarla como un meteorito; los Vengadores evacúan la ciudad y la destruyen en el aire. Pietro muere salvando a Clint y a un niño, y Hulk huye en un Quinjet.",
+ pt:"Sokovia ha quedado destruida, y eso tendrá consecuencias. Tony se retira, Thor se va a investigar las Gemas, y Steve y Natasha entrenan a los nuevos Vengadores: Wanda, Visión, Rhodey y Sam. En la escena de mitad de créditos, Thanos coge el guantelete y decide ir él mismo a por las Gemas."},
+{id:"antman1",k:"peli",t:"Ant-Man",o:"Ant-Man",y:2015,f:"17 jul 2015",m:117,p:"Fase 2",i:"A",
+ fr:"Un ladrón con buen corazón, un traje que encoge y el golpe más pequeño de la historia.",
+ d:"Scott Lang, un ladrón recién salido de la cárcel, recibe un traje que le permite encogerse. Su mentor, el científico Hank Pym, necesita que robe una tecnología peligrosa antes de que se venda al mejor postor.",
+ key:"Aparece por primera vez el reino cuántico. Apúntatelo: será decisivo.",
+ si:"Mira las dos escenas: la última enlaza con Civil War.",
+ sp:"Hank Pym recluta a Scott para robar el traje Yellowjacket a Darren Cross, su antiguo protegido, antes de que lo venda a Hydra. Hank revela que su mujer, Janet, se perdió en el reino cuántico en 1987 al encogerse para desactivar un misil. Scott se pelea con Sam en la base de los Vengadores para robar una pieza. Para vencer a Cross, Scott se encoge más allá de lo posible, llega al reino cuántico y, contra todo pronóstico, consigue volver.",
+ pt:"Que Scott haya vuelto le da a Hank esperanza de recuperar a Janet. Hope recibe su traje de Avispa, y Sam busca a Scott («conozco a un tipo») para lo que se avecina."}
+]},
+{h:"Los Defensores y Civil War",hk:"Civil War y caras nuevas",y:"2015–2017",ik:"Los Acuerdos de Sokovia rompen a los Vengadores justo cuando llegan Black Panther, un Spider-Man nuevo y un hechicero.",intro:"Los Acuerdos de Sokovia rompen a los Vengadores mientras, en las calles de Nueva York, cuatro justicieros que no quieren saber nada de capas acaban formando su propio equipo. Llegan Black Panther, un Spider-Man nuevo y un hechicero.",items:[
+{id:"dd2",k:"serie",t:"Daredevil, temporada 2",o:"Marvel's Daredevil",y:2016,f:"18 mar 2016",m:690,p:"Netflix",i:"Z",br:"hk",
+ fr:"Llega un justiciero que no deja a nadie vivo, y una vieja amiga que lo complica todo.",
+ d:"Matt se enfrenta a un nuevo justiciero que ejecuta a los criminales, Frank Castle, mientras reaparece Elektra, una antigua novia con un pasado muy peligroso.",
+ key:"Aquí nace el Punisher de Jon Bernthal, que llega hasta Spider-Man: Brand New Day.",
+ info:"La presentación de Frank Castle es de lo mejor de las series de Netflix."},
+{id:"lc1",k:"serie",t:"Luke Cage, temporada 1",o:"Marvel's Luke Cage",y:2016,f:"30 sep 2016",m:715,p:"Netflix",i:"G",br:"hk",
+ fr:"Piel a prueba de balas, una capucha y todo Harlem mirándole.",
+ d:"Luke Cage, con la piel impenetrable y una fuerza enorme, intenta vivir tranquilo en Harlem hasta que tiene que plantar cara a los capos del barrio.",
+ key:"Uno de los cuatro Defensores; buena música y mucho Harlem."},
+{id:"if1",k:"serie",t:"Iron Fist, temporada 1",o:"Marvel's Iron Fist",y:2017,f:"17 mar 2017",m:715,p:"Netflix",i:"G",br:"hk",
+ fr:"El heredero que todos daban por muerto vuelve con un puño que brilla.",
+ d:"Danny Rand vuelve a Nueva York tras quince años desaparecido, convertido en maestro de artes marciales con el poder del Puño de Hierro, y reclama su sitio en la empresa de su familia.",
+ key:"La más floja de Netflix, pero presenta a La Mano, el enemigo de The Defenders."},
+{id:"defenders",k:"serie",t:"The Defenders",o:"Marvel's The Defenders",y:2017,f:"18 ago 2017",m:400,p:"Netflix",i:"G",br:"hk",
+ fr:"Los Vengadores de barrio: cuatro justicieros que no se soportan contra una amenaza milenaria.",
+ d:"Daredevil, Jessica Jones, Luke Cage y Puño de Hierro unen fuerzas contra La Mano, una organización criminal milenaria que tiene un plan para Nueva York.",
+ key:"El cruce de las series de Netflix; su final enlaza con Daredevil, temporada 3.",
+ pre:"Mejor con las primeras temporadas de las otras cuatro ya vistas."},
+{id:"cap3",k:"peli",t:"Capitán América: Civil War",o:"Captain America: Civil War",y:2016,f:"6 may 2016",m:147,p:"Fase 3",i:"R",
+ fr:"No hay villano que una al equipo. El problema son ellos mismos.",
+ d:"Tras una misión con víctimas civiles, los gobiernos quieren controlar a los Vengadores con los Acuerdos de Sokovia. Tony está a favor, Steve se niega, y el equipo acaba enfrentado.",
+ key:"Deja a los Vengadores divididos justo antes de la amenaza más grande, y presenta a Black Panther y al nuevo Spider-Man.",
+ si:"Mira las dos escenas de los créditos.",
+ sp:"Tras el desastre de Lagos, 117 países firman los Acuerdos de Sokovia. Zemo, que perdió a su familia en Sokovia, culpa a Bucky de la bomba en la ONU que mata al rey T'Chaka. Steve protege a Bucky, y Tony va a por ellos con T'Challa y un recién fichado Peter Parker; en el aeropuerto se enfrentan los dos bandos y Rhodey queda paralizado tras una caída. En Siberia, Zemo les enseña el vídeo en el que el Soldado de Invierno mató a los padres de Tony, y Steve lo sabía. Tony intenta matar a Bucky, y Steve lo derrota y deja el escudo en el suelo.",
+ pt:"Los Vengadores están rotos. Steve saca a los suyos de la cárcel y pasa a la clandestinidad, y le deja a Tony un teléfono por si le necesita. Bucky se congela en Wakanda hasta que encuentren cómo borrar su programación. T'Challa entrega a Zemo a la justicia."},
+{id:"bw",k:"peli",t:"Viuda Negra",o:"Black Widow",y:2021,f:"9 jul 2021",m:134,p:"Fase 4",i:"A",
+ fr:"Natasha, fugitiva, vuelve a casa. Su «familia» era una tapadera… o quizá no tanto.",
+ d:"Fugitiva tras Civil War, Natasha Romanoff tiene que enfrentarse a la Habitación Roja, el programa que la convirtió en espía, y reencontrarse con la familia que dejó atrás.",
+ key:"Presenta a Yelena, a Alexei y a Melina, piezas centrales de Thunderbolts*.",
+ no:"Apágala en cuanto empiecen los créditos: la escena final ocurre después de Endgame. Te la recuerdo cuando toque.",
+ info:"Transcurre justo después de Civil War, por eso va aquí aunque se estrenó en 2021.",
+ sp:"Yelena, la hermana con la que Natasha se crio en una familia falsa, le envía el antídoto contra el control mental de la Habitación Roja. Natasha descubre que Dreykov, al que creía haber matado, sigue vivo y controla a cientos de Viudas, entre ellas su propia hija Antonia, convertida en Taskmaster. Reúne a su falsa familia, el Guardián Rojo Alexei y Melina, y juntos derriban la Habitación Roja, una base que flotaba en el cielo. Natasha libera a las Viudas.",
+ pt:"Yelena se queda con las Viudas liberadas. Natasha, con traje nuevo, va a sacar de la cárcel a los compañeros de Steve: vuelve con él."},
+{id:"bp1",k:"peli",t:"Black Panther",o:"Black Panther",y:2018,f:"16 feb 2018",m:134,p:"Fase 3",i:"A",
+ fr:"Un rey nuevo, un país escondido y un primo que viene a reclamar el trono.",
+ d:"T'Challa vuelve a Wakanda para ser coronado rey, pero un desconocido con un fuerte vínculo con su familia reclama el trono y el poder del vibranio.",
+ key:"Presenta Wakanda, a Shuri y a M'Baku, y Wakanda deja de esconderse del mundo.",
+ si:"Mira las dos escenas: la segunda prepara Infinity War.",
+ sp:"Erik Killmonger es primo de T'Challa: hijo de N'Jobu, al que el rey T'Chaka mató y abandonó en Oakland. Reta a T'Challa en combate ritual, le vence y lo tira por una cascada. Ya en el trono, quiere repartir armas de vibranio a los oprimidos del mundo. M'Baku y los jabari salvan a T'Challa, que vuelve, derrota a Killmonger y le ofrece curarle; Killmonger prefiere morir libre.",
+ pt:"T'Challa decide abrir Wakanda al mundo y lo anuncia en la ONU. En la poscréditos, Bucky despierta curado en Wakanda: le llaman Lobo Blanco."},
+{id:"spm1",k:"peli",t:"Spider-Man: Homecoming",o:"Spider-Man: Homecoming",y:2017,f:"7 jul 2017",m:133,p:"Fase 3",i:"A",
+ fr:"Quince años, un traje de Tony Stark y unas ganas enormes de demostrar que vale.",
+ d:"Peter Parker vuelve al instituto esperando que Tony Stark lo llame para otra misión y, mientras tanto, se lanza solo tras un traficante de armas alienígenas.",
+ key:"Arranca la etapa de Spider-Man que desemboca en No Way Home y Brand New Day.",
+ si:"Mira las dos escenas: una a mitad de créditos y otra al final.",
+ sp:"Adrian Toomes, el Buitre, monta un negocio de armas con chatarra alienígena de la batalla de Nueva York. Peter va a por él por su cuenta y, tras el desastre del ferri, Tony le quita el traje. La noche del baile descubre que Toomes es el padre de Liz, la chica que le gusta. Sin traje, Peter detiene el robo del avión de Stark y salva a Toomes de morir. Después rechaza entrar en los Vengadores para seguir siendo el héroe del barrio.",
+ pt:"Tía May descubre que Peter es Spider-Man. En la cárcel, Toomes se calla su identidad."},
+{id:"pun1",k:"serie",t:"The Punisher, temporada 1",o:"Marvel's The Punisher",y:2017,f:"17 nov 2017",m:690,p:"Netflix",i:"Z",br:"hk",
+ fr:"Frank Castle creía que su guerra había terminado. Se equivocaba.",
+ d:"Frank Castle, exmarine que perdió a su familia, descubre que detrás de su tragedia hay una conspiración militar mucho más grande de lo que creía.",
+ key:"Construye al Frank Castle que vuelve en Daredevil: Born Again, en el especial One Last Kill y en Spider-Man: Brand New Day.",
+ pre:"El personaje se presenta en Daredevil, temporada 2.",
+ info:"Muy violenta; es la más adulta de todo el UCM."},
+{id:"ds1",k:"peli",t:"Doctor Strange (Doctor Extraño)",o:"Doctor Strange",y:2016,f:"4 nov 2016",m:115,p:"Fase 3",i:"A",
+ fr:"Un cirujano arrogante pierde las manos y encuentra la magia. Y otras dimensiones.",
+ d:"Un neurocirujano brillante y arrogante pierde el uso de las manos en un accidente y busca una cura en Katmandú, donde descubre la magia y otras dimensiones.",
+ key:"Primer contacto con el multiverso y con la Gema del Tiempo. Strange es clave en lo que viene.",
+ si:"Mira las dos escenas: la de mitad de créditos enlaza con Thor: Ragnarok.",
+ sp:"Strange aprende magia con la Anciana en Kamar-Taj y descubre que el Ojo de Agamotto guarda la Gema del Tiempo. Kaecilius, antiguo alumno de la Anciana, sirve a Dormammu, el señor de la Dimensión Oscura; la Anciana muere en el combate. Strange usa la Gema para encerrar a Dormammu en un bucle temporal infinito, dejándose matar una y otra vez, hasta que Dormammu acepta marcharse.",
+ pt:"Strange es el guardián del Sanctum de Nueva York y de la Gema del Tiempo. Mordo, desencantado, abandona a los hechiceros."}
+]},
+{h:"El camino a Thanos",y:"2017–2018",ik:"Asgard se enfrenta a su fin y el reino cuántico vuelve a abrirse. Todo converge en la guerra más grande. Ojo: en Ant-Man y la Avispa hay otra escena que toca dejar para más tarde.",intro:"Las series de Netflix cierran sus historias mientras Asgard se enfrenta a su fin y el reino cuántico vuelve a abrirse. Todo converge en la guerra más grande. Ojo: en Ant-Man y la Avispa hay otra escena que toca dejar para más tarde.",items:[
+{id:"jj2",k:"serie",t:"Jessica Jones, temporada 2",o:"Marvel's Jessica Jones",y:2018,f:"8 mar 2018",m:676,p:"Netflix",i:"G",br:"hk",
+ fr:"Jessica decide investigar el caso que siempre ha evitado: el suyo.",
+ d:"Jessica investiga el programa secreto que le dio sus poderes, mientras su fama tras The Defenders le complica el trabajo y la relación con Trish.",
+ key:"Cierra el origen de Jessica."},
+{id:"lc2",k:"serie",t:"Luke Cage, temporada 2",o:"Marvel's Luke Cage",y:2018,f:"22 jun 2018",m:715,p:"Netflix",i:"G",br:"hk",
+ fr:"Harlem tiene un héroe famoso. Y alguien llega de Jamaica para cobrarse una deuda.",
+ d:"Luke es una celebridad en Harlem, pero un nuevo enemigo, Bushmaster, viene a por todo lo que tiene, mientras Mariah Dillard intenta blanquear su imperio.",
+ key:"Cierra la historia de Luke; deja un final muy abierto que nunca se continuó."},
+{id:"if2",k:"serie",t:"Iron Fist, temporada 2",o:"Marvel's Iron Fist",y:2018,f:"7 sep 2018",m:520,p:"Netflix",i:"G",br:"hk",
+ fr:"Danny protege Chinatown mientras su hermano de armas quiere el poder del puño.",
+ d:"Danny Rand intenta proteger Chinatown de una guerra de bandas mientras Davos, su antiguo hermano de armas, ansía el poder del Puño de Hierro.",
+ key:"Mejor que la primera; aun así, opcional."},
+{id:"dd3",k:"serie",t:"Daredevil, temporada 3",o:"Marvel's Daredevil",y:2018,f:"19 oct 2018",m:690,p:"Netflix",i:"Z",br:"hk",
+ fr:"Matt toca fondo, Fisk vuelve a mover ficha y el FBI tiene un tirador que no falla.",
+ d:"Matt, en su peor momento, duda de su fe y de sí mismo mientras Wilson Fisk intenta volver al poder de la mano del FBI.",
+ key:"Para muchos, la mejor temporada de Netflix. Daredevil: Born Again sigue justo desde aquí.",
+ pre:"Arranca tras el final de The Defenders."},
+{id:"pun2",k:"serie",t:"The Punisher, temporada 2",o:"Marvel's The Punisher",y:2019,f:"18 ene 2019",m:690,p:"Netflix",i:"G",br:"hk",
+ fr:"Frank quería desaparecer. Una chica en apuros y un viejo enemigo no le dejan.",
+ d:"Frank intenta empezar de cero, pero se ve envuelto en la persecución de una joven que nadie quiere viva, mientras un antiguo amigo reaparece.",
+ key:"Cierra la etapa de Netflix de Frank antes de su vuelta en Daredevil: Born Again."},
+{id:"jj3",k:"serie",t:"Jessica Jones, temporada 3",o:"Marvel's Jessica Jones",y:2019,f:"14 jun 2019",m:676,p:"Netflix",i:"G",br:"hk",
+ fr:"Un asesino que se sabe la ley al dedillo, y una heroína nueva que no conoce límites.",
+ d:"Jessica se enfrenta a un asesino en serie muy listo que esquiva a la justicia, mientras Trish estrena poderes y su propia forma de hacer las cosas.",
+ key:"Cierra la saga de Netflix."},
+{id:"antman2",k:"peli",t:"Ant-Man y la Avispa",o:"Ant-Man and the Wasp",y:2018,f:"6 jul 2018",m:118,p:"Fase 3",i:"V",
+ fr:"Un arresto domiciliario, una madre perdida en lo cuántico y una ladrona que atraviesa paredes.",
+ d:"En arresto domiciliario tras Civil War, Scott ayuda a Hope van Dyne y a Hank Pym a rescatar a Janet del reino cuántico, mientras una enemiga que atraviesa paredes intenta robarles la tecnología.",
+ key:"El reino cuántico pasa a ser decisivo, y debuta Fantasma, que vuelve en Thunderbolts*.",
+ no:"Salta la escena de mitad de créditos: ocurre durante Infinity War. Te la recuerdo cuando toque.",si:"La escena del final de los créditos sí.",
+ sp:"Scott quedó conectado con Janet en su viaje al reino cuántico, y Hank y Hope construyen un túnel para ir a buscarla. Ava Starr, Fantasma, quedó «desfasada» en el accidente que mató a su padre y se está muriendo; quiere la energía de Janet para curarse, y el traficante Sonny Burch quiere la tecnología. Hank rescata a Janet tras 30 años, y ella, que ha vuelto con poderes nuevos, estabiliza a Ava por un tiempo.",
+ pt:"Scott termina el arresto domiciliario. Hank y Janet buscan energía cuántica para curar a Ava del todo."},
+{id:"thor3",k:"peli",t:"Thor: Ragnarok",o:"Thor: Ragnarok",y:2017,f:"3 nov 2017",m:130,p:"Fase 3",i:"A",
+ fr:"Sin martillo, sin pelo y en un planeta de gladiadores. Asgard le necesita.",
+ d:"Prisionero en un planeta de gladiadores, Thor tiene que escapar y volver a Asgard antes de que Hela, la diosa de la muerte, lo destruya todo.",
+ key:"Redefine a Thor y a Hulk, y los deja justo donde arranca Infinity War.",
+ si:"Mira las dos escenas: la de mitad de créditos lleva directamente a Infinity War.",
+ sp:"Odín, al que Loki había dejado en una residencia en Noruega, muere, y eso libera a Hela, su primogénita, que destruye el Mjölnir y toma Asgard. Thor acaba en Sakaar como gladiador del Gran Maestro y se enfrenta a Hulk, que llevaba allí desde Ultrón. Con Hulk, Loki y Valquiria escapa y vuelve a Asgard; pierde un ojo, pero descubre que el trueno es suyo y no del martillo. Para acabar con Hela desatan el Ragnarok: Surtur destruye Asgard. Antes, Loki se lleva el Teseracto a escondidas.",
+ pt:"Thor es rey de un pueblo sin planeta, y la nave de los asgardianos pone rumbo a la Tierra. En la escena de mitad de créditos, una nave gigantesca les cierra el paso: es la de Thanos."},
+{id:"av3",k:"peli",t:"Vengadores: Infinity War",o:"Avengers: Infinity War",y:2018,f:"27 abr 2018",m:149,p:"Fase 3",i:"R",
+ fr:"Diez años de películas desembocan aquí. Thanos ya no espera más.",
+ d:"Thanos va a por las seis Gemas del Infinito para borrar a la mitad de los seres vivos del universo. Vengadores, Guardianes y Wakanda intentan detenerlo por separado.",
+ key:"El gran choque de una década de películas.",
+ si:"Espera hasta la escena del final de los créditos.",
+ ver:"En Disney+, elige la versión IMAX Enhanced: muchas escenas ganan imagen por arriba y por abajo.",
+ sp:"Thanos, que ya tiene la Gema del Poder tras arrasar Xandar, ataca la nave asgardiana, se queda el Teseracto y mata a Loki y a Heimdall; Hulk llega a la Tierra y no vuelve a salir. Thor va con Rocket y Groot a forjar Stormbreaker. Thanos consigue la Gema de la Realidad y sacrifica a Gamora en Vormir a cambio de la del Alma. En Titán, Tony, Strange, Peter y los Guardianes casi le arrancan el guantelete, pero Quill estalla al saber lo de Gamora; Strange entrega la Gema del Tiempo para salvar a Tony, porque es «la única forma». En Wakanda, Wanda destruye la Gema de la Mente con Visión, pero Thanos rebobina el tiempo y se la arranca. Thor le clava el hacha en el pecho, no en la cabeza, y Thanos chasquea los dedos.",
+ pt:"La mitad de la vida desaparece: Bucky, T'Challa, Wanda, Sam, Groot, Strange, Peter, Quill, Drax, Mantis, Furia, María Hill... Quedan los Vengadores originales, Rhodey, Rocket, Okoye y M'Baku, y Tony y Nebula atrapados en Titán. Thanos descansa en su granja. Antes de desaparecer, Furia manda una señal con el busca."}
+]},
+{h:"El final de la Saga del Infinito",y:"2018–2023",intro:"Lo que pasa justo después de Infinity War. Recuperas dos escenas pendientes, llega Endgame en su versión Encore y, al terminar, cierras la escena que te quedaba de Viuda Negra.",items:[
+{id:"par-antman2",k:"par",pf:"antman2",t:"Escena de mitad de créditos de Ant-Man y la Avispa",m:3,
+ d:"Qué le pasa a Scott Lang mientras ocurre el final de Infinity War.",info:"Pon la película y salta al inicio de los créditos.",
+ sp:"Scott entra en el reino cuántico para recoger partículas para Ava. Arriba, el chasquido convierte en polvo a Hank, Hope y Janet: nadie puede sacarle de allí, y se queda atrapado."},
+{id:"par-capmarvel",k:"par",pf:"capmarvel",t:"Escena de mitad de créditos de Capitana Marvel",m:3,
+ d:"El puente exacto entre Infinity War y Endgame.",info:"Es la primera escena de los créditos.",
+ sp:"Steve, Natasha, Bruce y Rhodey estudian el busca de Furia, que deja de transmitir. Cuando se dan la vuelta, Carol está en la sala preguntando dónde está Furia."},
+{id:"av4",k:"peli",t:"Vengadores: Endgame Encore",o:"Avengers: Endgame",y:2019,f:"26 abr 2019 · Encore: 25 sep 2026",m:185,p:"Fase 3",i:"R",
+ fr:"Lo que quede de los Vengadores, a por todas. Cueste lo que cueste.",
+ d:"Los Vengadores que quedan se enfrentan a las consecuencias de Infinity War y lo apuestan todo a una última oportunidad.",
+ key:"Cierra la Saga del Infinito y abre la puerta a todo lo que viene después, incluido el multiverso.",
+ ver:"Endgame Encore: la versión actual en Disney+ (desde el 13 de noviembre de 2026), con el color retocado y unos cuatro minutos nuevos al final. Hasta la última escena de la original es la misma película; si solo tienes la Endgame de 2019, te vale igual. En Disney+, elige el formato IMAX Enhanced.",
+ no:"Para al terminar la última escena de la Endgame de siempre: una escena tranquila, con una canción antigua de fondo. Si después la película sigue con algo nuevo en vez de pasar a los créditos, ya estás en lo que añade Encore: ese epílogo y sus escenas en los créditos destripan cosas que aún no has visto. Te los recuerdo justo antes de Doomsday.",
+ info:"Cuando la veas entera, no te saltes los créditos: las firmas del reparto original son un detalle precioso.",
+ sp:"Carol trae a Tony y Nebula de vuelta. Los Vengadores encuentran a Thanos, pero ya ha destruido las Gemas y Thor le corta la cabeza. Cinco años después, Scott escapa del reino cuántico, donde solo han pasado cinco horas, y propone viajar en el tiempo; Tony encuentra la forma. Se reparten por 2012, 2013 y 2014 para robar las Gemas, y Natasha se sacrifica en Vormir por la del Alma. Hulk chasquea y devuelve a todos, pero el Thanos de 2014, traído por la Nebula del pasado, arrasa la base. En la batalla final aparecen todos los desaparecidos; Steve levanta el Mjölnir, y Tony se pone las Gemas, chasquea y muere.",
+ pt:"Tras cinco años, los desaparecidos han vuelto (el Blip). Tony y Natasha han muerto y Visión sigue muerto. Thor deja Nuevo Asgard a Valquiria y se va con los Guardianes. Steve devuelve las Gemas, se queda en el pasado con Peggy, vuelve anciano y le da el escudo a Sam. En el robo de 2012, el Loki de entonces escapó con el Teseracto: esa versión sigue suelta."},
+{id:"par-bw",k:"par",pf:"bw",t:"Escena poscréditos de Viuda Negra",m:3,
+ d:"Transcurre después de Endgame y conecta con Ojo de Halcón y Thunderbolts*.",info:"La única escena tras los créditos.",
+ sp:"Yelena visita la tumba de Natasha. Valentina Allegra de Fontaine aparece y le dice que el responsable de su muerte es Clint Barton, y se lo señala como objetivo."}
+]}
+];
+
+const S2=[
+{h:"Después de Endgame",y:"2023–2024",intro:"El mundo intenta recomponerse tras Endgame, cada héroe busca su sitio y alguien vigila que el tiempo no se salga de su cauce. El multiverso empieza a abrirse.",items:[
+{id:"loki1",k:"serie",t:"Loki, temporada 1",o:"Loki",y:2021,f:"9 jun 2021",m:301,p:"Fase 4",i:"R",
+ fr:"El dios del engaño, atrapado en una oficina que vigila el tiempo. Con papeleo.",
+ d:"Loki cae en manos de la Autoridad de Variación Temporal, la organización que vigila que el tiempo siga su curso, y tiene que ayudarla a cazar a una amenaza muy peligrosa.",
+ key:"Explica cómo funciona el multiverso y acaba abriéndolo. Su final es la semilla de todo lo que viene.",
+ info:"Ocurre fuera del tiempo, así que este es el mejor momento para verla.",
+ eps:["Glorioso propósito","La Variante","Lamentis","El evento en el nexo","Viaje al misterio","Eternamente. Siempre."],epo:["Glorious Purpose","The Variant","Lamentis","The Nexus Event","Journey into Mystery","For All Time. Always."],epm:[53,55,44,50,51,48]},
+{id:"whatif1",k:"serie",t:"¿Qué pasaría si...?, temporada 1",o:"What If...?",y:2021,f:"11 ago 2021",m:288,p:"Animación · multiverso",i:"Z",
+ fr:"Historias que ya conoces, con un detalle cambiado. Y todo se tuerce.",
+ d:"El Vigilante enseña versiones alternativas de historias que ya conoces, cambiando un solo detalle en cada episodio, hasta que las piezas empiezan a juntarse.",
+ key:"Juega con el multiverso; alguna de sus versiones reaparece más adelante en imagen real.",
+ pre:"Cada episodio parte de una película: con todo lo anterior visto, la disfrutas mucho más."},
+{id:"wandavision",k:"serie",t:"Bruja Escarlata y Visión",o:"WandaVision",y:2021,f:"15 ene 2021",m:322,p:"Fase 4",i:"A",
+ fr:"Una telecomedia perfecta en un pueblo perfecto. Demasiado perfecta.",
+ d:"Wanda y Visión llevan una vida de telecomedia de manual en un pueblo tranquilo, pero cada episodio salta a una década distinta y algo no encaja.",
+ key:"Imprescindible para entender Doctor Strange en el multiverso de la locura, y punto de partida de Agatha y de VisionQuest.",
+ si:"El último episodio tiene dos escenas en los créditos.",
+ rec:"Ten presente a Monica Rambeau: vuelve en The Marvels.",
+ eps:["Filmada con público en directo","No cambie de canal","Ahora en color","Interrumpimos este programa","En un episodio muy especial","¡Terrorífico estreno de Halloween!","Cae la cuarta pared","En episodios anteriores","El final de la serie"],epo:["Filmed Before a Live Studio Audience","Don't Touch That Dial","Now in Color","We Interrupt This Program","On a Very Special Episode...","All-New Halloween Spooktacular!","Breaking the Fourth Wall","Previously On","The Series Finale"],epm:[27,34,30,33,38,35,35,43,47]},
+{id:"fatws",k:"serie",t:"Falcon y el Soldado de Invierno",o:"The Falcon and the Winter Soldier",y:2021,f:"19 mar 2021",m:327,p:"Fase 4",i:"A",
+ fr:"Un escudo con demasiado peso y dos compañeros que no se soportan.",
+ d:"Sam y Bucky se alían contra un grupo que rechaza el nuevo orden mundial, mientras cargan con el peso de un escudo muy especial.",
+ key:"Presenta a John Walker, a Joaquín Torres y a Valentina Allegra de Fontaine, que tienen mucho recorrido por delante.",
+ si:"El último episodio tiene una escena a mitad de créditos.",
+ eps:["Nuevo orden mundial","El hombre estrellado","Tráfico de influencias","El mundo nos observa","La verdad","Un mundo, un pueblo"],epo:["New World Order","The Star-Spangled Man","Power Broker","The Whole World Is Watching","Truth","One World, One People"],epm:[51,51,55,55,62,53]},
+{id:"shangchi",k:"peli",t:"Shang-Chi y la leyenda de los Diez Anillos",o:"Shang-Chi and the Legend of the Ten Rings",y:2021,f:"3 sep 2021",m:132,p:"Fase 4",i:"V",
+ fr:"Un aparcacoches de San Francisco con un padre milenario que no acepta un no.",
+ d:"Shang-Chi lleva una vida normal en San Francisco hasta que su padre, líder de la organización de los Diez Anillos, lo obliga a enfrentarse al pasado del que huyó.",
+ key:"Sus anillos esconden un misterio que sigue abierto, y Shang-Chi tiene recorrido en lo que viene.",
+ si:"Mira las dos escenas: la de mitad de créditos deja una señal sin resolver.",
+ rec:"¿Te acuerdas del Mandarín de Iron Man 3? Aquí se retoma."},
+{id:"eternals",k:"peli",t:"Eternals",o:"Eternals",y:2021,f:"5 nov 2021",m:156,p:"Fase 4",i:"Z",
+ fr:"Siete mil años escondidos en la Tierra. ¿Por qué no hicieron nada contra Thanos?",
+ d:"Una raza de inmortales que vive oculta en la Tierra desde hace siete mil años se reúne para enfrentarse a su enemigo ancestral, los Desviantes, y a una verdad sobre su misión.",
+ key:"Amplía mucho el lado cósmico. Capitán América: Brave New World retoma algo que ocurre en ella.",
+ si:"Mira las dos escenas de los créditos.",
+ info:"De las más largas y lentas; tómatela con calma."},
+{id:"spm2",k:"peli",t:"Spider-Man: Lejos de casa",o:"Spider-Man: Far From Home",y:2019,f:"2 jul 2019",m:129,p:"Fase 3",i:"A",
+ fr:"Un viaje de clase por Europa, un nuevo héroe llamado Mysterio y demasiadas responsabilidades.",
+ d:"Peter se va de viaje por Europa con el instituto, pero Nick Furia lo recluta para combatir a unas criaturas elementales junto a un nuevo héroe llamado Mysterio.",
+ key:"Lleva directamente a No Way Home.",
+ si:"Mira las dos escenas: la de mitad de créditos es imprescindible para No Way Home.",
+ info:"Transcurre ocho meses después de Endgame."},
+{id:"hawkeye",k:"serie",t:"Ojo de Halcón",o:"Hawkeye",y:2021,f:"24 nov 2021",m:300,p:"Fase 4",i:"V",
+ fr:"Clint solo quería volver a casa por Navidad. Una fan con arco tenía otros planes.",
+ d:"Clint Barton quiere pasar la Navidad en Nueva York con sus hijos, pero una joven arquera, Kate Bishop, se pone el traje de Ronin, una identidad del pasado de Clint que él preferiría olvidar, y lo pone en el punto de mira.",
+ key:"Retoma la escena de Viuda Negra y presenta a Kate Bishop.",
+ pre:"Da por hecho que has visto la escena poscréditos de Viuda Negra.",
+ si:"El último episodio tiene una escena en los créditos: el número completo de un musical sobre los Vengadores. Puro humor.",
+ info:"Ocurre en las Navidades de 2024.",
+ eps:["Jamás conozcas a tus héroes","El escondite","Ecos","Compañeros, ¿no?","Ronin","¿Conque es Navidad?"],epo:["Never Meet Your Heroes","Hide and Seek","Echoes","Partners, Am I Right?","Ronin","So This Is Christmas?"]}
+]},
+{h:"Desvío: los otros Spider-Man",y:"Otros universos · Sony",mv:1,intro:"Antes de No Way Home, un paseo por los universos de Spider-Man que el UCM recupera: la trilogía de Tobey Maguire y las dos películas de Andrew Garfield. Cada saga va por libre y en su propio mundo. Venom es opcional, pero enlaza por los créditos.",items:[
+{id:"smraimi1",k:"peli",t:"Spider-Man",o:"Spider-Man",y:2002,f:"3 may 2002",m:121,p:"Sony · otro universo",i:"V",
+ fr:"Un gran poder conlleva una gran responsabilidad. Aquí se dijo por primera vez.",
+ d:"Peter Parker, un estudiante tímido, recibe la picadura de una araña modificada y aprende a la fuerza que un gran poder conlleva una gran responsabilidad, mientras un empresario se convierte en el Duende Verde.",
+ key:"El Spider-Man de Tobey Maguire, el que empezó el cine de superhéroes moderno."},
+{id:"smraimi2",k:"peli",t:"Spider-Man 2",o:"Spider-Man 2",y:2004,f:"30 jun 2004",m:127,p:"Sony · otro universo",i:"V",
+ fr:"Peter no llega a nada: ni a clase, ni al trabajo, ni a Mary Jane. Y llega el Doctor Octopus.",
+ d:"Peter no da abasto entre su vida y Spider-Man mientras un científico obsesionado con su experimento se convierte en el Doctor Octopus.",
+ key:"Una de las mejores películas de superhéroes de la historia.",
+ ver:"Existe la versión extendida Spider-Man 2.1, con unos ocho minutos más. Opcional."},
+{id:"smraimi3",k:"peli",t:"Spider-Man 3",o:"Spider-Man 3",y:2007,f:"4 may 2007",m:139,p:"Sony · otro universo",i:"V",
+ fr:"Un traje negro que llega del espacio y saca lo peor de Peter.",
+ d:"Un simbionte alienígena se pega al traje de Peter y saca su lado más oscuro, mientras el Hombre de Arena y Harry Osborn van a por él.",
+ key:"Cierra la trilogía de Sam Raimi."},
+{id:"tasm1",k:"peli",t:"The Amazing Spider-Man",o:"The Amazing Spider-Man",y:2012,f:"3 jul 2012",m:136,p:"Sony · otro universo",i:"V",
+ fr:"Otro Peter, otro instituto y unos padres que desaparecieron sin explicación.",
+ d:"Peter Parker investiga la desaparición de sus padres y se cruza con el doctor Curt Connors, que acaba convertido en el Lagarto, mientras se enamora de Gwen Stacy.",
+ key:"El Spider-Man de Andrew Garfield, el otro gran protagonista del multiverso arácnido."},
+{id:"tasm2",k:"peli",t:"The Amazing Spider-Man 2: El poder de Electro",o:"The Amazing Spider-Man 2",y:2014,f:"2 may 2014",m:142,p:"Sony · otro universo",i:"V",
+ fr:"Una promesa imposible de cumplir, un hombre hecho de electricidad y un viejo amigo.",
+ d:"Peter intenta cumplir una promesa difícil mientras aparecen Electro y su amigo de la infancia, Harry Osborn.",
+ key:"Cierra la etapa de Garfield."},
+{id:"venom1",k:"peli",t:"Venom",o:"Venom",y:2018,f:"5 oct 2018",m:112,p:"Sony · otro universo",i:"G",
+ fr:"Un periodista en horas bajas y un alienígena que vive dentro de él. Y tiene hambre.",
+ d:"El periodista Eddie Brock se une a un simbionte alienígena y se convierte en Venom, un antihéroe tan violento como gracioso.",
+ key:"Arranca la trilogía de Venom, que roza el UCM en los créditos de su segunda parte."},
+{id:"venom2",k:"peli",t:"Venom: Habrá matanza",o:"Venom: Let There Be Carnage",y:2021,f:"1 oct 2021",m:97,p:"Sony · otro universo",i:"G",
+ fr:"Eddie y Venom, como una pareja que discute. Hasta que llega un asesino con simbionte propio.",
+ d:"Eddie y Venom se enfrentan a Cletus Kasady, un asesino en serie que se convierte en Matanza.",
+ key:"Su escena de mitad de créditos enlaza con No Way Home.",
+ si:"Escena de mitad de créditos: conecta con el UCM. Por eso va justo antes de No Way Home."}
+]},
+{h:"El multiverso se abre",y:"2024–2025",intro:"Un hechizo mal hecho rompe las paredes entre universos. A partir de aquí, el multiverso deja de ser teoría: hechiceros, dioses, abogadas con superfuerza y un rey que llega desde el fondo del mar.",items:[
+{id:"spm3",k:"peli",t:"Spider-Man: No Way Home",o:"Spider-Man: No Way Home",y:2021,f:"17 dic 2021",m:148,p:"Fase 4",i:"R",
+ fr:"Peter pide un hechizo para arreglar su vida. Contesta medio multiverso.",
+ d:"Peter pide ayuda al Doctor Strange para arreglar un problema que le ha complicado la vida, pero el hechizo sale mal y empiezan a llegar visitantes de otros universos.",
+ key:"Fija las reglas del cruce entre universos y deja a Peter donde lo recoge Brand New Day.",
+ pre:"Empieza justo donde lo deja la escena de mitad de créditos de Lejos de casa, y le saca todo el jugo al desvío de los otros Spider-Man.",
+ si:"Escena de mitad de créditos: puedes verla. Lo del final es un avance de Doctor Strange en el multiverso de la locura.",
+ ver:"Existe la versión «More Fun Stuff» (2022), con unos 11 minutos de escenas extra. Vale cualquiera."},
+{id:"venom3",k:"peli",t:"Venom: El último baile",o:"Venom: The Last Dance",y:2024,f:"25 oct 2024",m:109,p:"Sony · otro universo",i:"G",
+ fr:"Perseguidos por su mundo y por el nuestro, Eddie y Venom huyen por última vez.",
+ d:"De vuelta en su universo tras lo de No Way Home, Eddie y Venom huyen de los militares y de una amenaza alienígena que busca al simbionte.",
+ key:"Cierra la trilogía de Venom. Opcional.",
+ pre:"Arranca tras la escena de mitad de créditos de No Way Home."},
+{id:"echo",k:"serie",t:"Echo",o:"Echo",y:2024,f:"9 ene 2024",m:170,p:"Fase 5",i:"G",br:"hk",
+ fr:"Una guerrera sorda, una familia a la que dio la espalda y un jefe del crimen que no perdona.",
+ d:"Maya Lopez vuelve a su tierra natal, en Oklahoma, para enfrentarse a su pasado y reencontrarse con su familia, mientras su vida criminal la persigue.",
+ key:"Spin-off de Ojo de Halcón, con lazos con el mundo de Daredevil.",
+ pre:"Da por hecho que has visto Ojo de Halcón.",
+ info:"Cinco episodios; más violenta que el resto de Disney+."},
+{id:"moonknight",k:"serie",t:"Caballero Luna",o:"Moon Knight",y:2022,f:"30 mar 2022",m:290,p:"Fase 4",i:"G",
+ fr:"Un empleado de museo que se despierta en sitios donde no recuerda haber ido.",
+ d:"Steven Grant, un tímido empleado de un museo de Londres, descubre que comparte cuerpo con otra identidad: un mercenario al servicio de un dios egipcio.",
+ key:"Historia independiente, sin conexión con el resto por ahora."},
+{id:"ds2",k:"peli",t:"Doctor Strange en el multiverso de la locura",o:"Doctor Strange in the Multiverse of Madness",y:2022,f:"6 may 2022",m:126,p:"Fase 4",i:"A",
+ fr:"Una chica que salta entre universos y alguien muy poderoso que la quiere para sí.",
+ d:"Strange protege a una chica capaz de saltar entre universos de una amenaza que quiere su poder, y el viaje lo lleva a realidades cada vez más retorcidas.",
+ key:"Explica las incursiones, los choques entre universos, clave para el final de la saga.",
+ pre:"Da por hecho que has visto Bruja Escarlata y Visión.",
+ si:"Mira las dos escenas de los créditos."},
+{id:"msmarvel",k:"serie",t:"Ms. Marvel",o:"Ms. Marvel",y:2022,f:"8 jun 2022",m:285,p:"Fase 4",i:"Z",
+ fr:"Una fan de los Vengadores de Jersey City descubre que ella también tiene poderes.",
+ d:"Kamala Khan, una adolescente obsesionada con los Vengadores, y con la Capitana Marvel en particular, descubre que un brazalete heredado de su familia le da poderes.",
+ key:"Presenta a Kamala, una de las tres protagonistas de The Marvels.",
+ si:"El último episodio tiene una escena a mitad de créditos que enlaza directamente con The Marvels."},
+{id:"thor4",k:"peli",t:"Thor: Love and Thunder",o:"Thor: Love and Thunder",y:2022,f:"8 jul 2022",m:119,p:"Fase 4",i:"V",
+ fr:"Thor busca la paz interior. Un carnicero de dioses y una vieja novia con martillo no se lo ponen fácil.",
+ d:"Thor intenta encontrar la paz interior cuando Gorr, el carnicero de dioses, empieza a eliminar deidades por todo el universo.",
+ key:"Sigue la historia de Thor tras Endgame y presenta conceptos cósmicos que asoman más adelante.",
+ si:"Mira las dos escenas de los créditos."},
+{id:"werewolf",k:"esp",t:"La maldición del hombre lobo",o:"Werewolf by Night",y:2022,f:"7 oct 2022",m:53,p:"Fase 4",i:"G",
+ fr:"Cazadores de monstruos, una reliquia y una noche muy larga. En blanco y negro.",
+ d:"Un grupo de cazadores de monstruos se reúne tras la muerte de su líder para competir por una reliquia poderosa. Rodada como el cine de terror clásico.",
+ key:"Abre el lado sobrenatural del UCM."},
+{id:"shehulk",k:"serie",t:"She-Hulk: Abogada Hulka",o:"She-Hulk: Attorney at Law",y:2022,f:"18 ago 2022",m:290,p:"Fase 4",i:"Z",
+ fr:"Una abogada que se vuelve verde, gigante y muy consciente de que la estás mirando.",
+ d:"Jennifer Walters, abogada y prima de Bruce Banner, acaba con sus mismos poderes y se especializa en casos de superhumanos.",
+ key:"Comedia; sale Bruce Banner y reaparece un viejo conocido de Hell's Kitchen."},
+{id:"bp2",k:"peli",t:"Black Panther: Wakanda Forever",o:"Black Panther: Wakanda Forever",y:2022,f:"11 nov 2022",m:161,p:"Fase 4",i:"A",
+ fr:"Wakanda, codiciada por todos. Y bajo el mar, otro reino que no quiere ser descubierto.",
+ d:"Wakanda atraviesa su momento más duro mientras las potencias mundiales codician su vibranio, y una nación submarina oculta, Talokan, surge como nueva amenaza.",
+ key:"Presenta Talokan y a su rey, Namor, y decide el futuro de Wakanda.",
+ si:"Escena de mitad de créditos: importante para el futuro de Wakanda.",
+ info:"Rodada tras la muerte de Chadwick Boseman; la película es también su homenaje."},
+{id:"eyeswakanda",k:"serie",t:"Ojos de Wakanda",o:"Eyes of Wakanda",y:2025,f:"1 ago 2025",m:120,p:"Animación",i:"G",
+ fr:"Guerreros de Wakanda a lo largo de la historia, recuperando lo que es suyo.",
+ d:"Guerreros de Wakanda recorren distintas épocas para recuperar artefactos de vibranio robados.",
+ key:"Amplía la historia de Wakanda con aventuras autoconclusivas."},
+{id:"ironheart",k:"serie",t:"Ironheart",o:"Ironheart",y:2025,f:"24 jun 2025",m:260,p:"Fase 5",i:"Z",
+ fr:"Una genio con armadura casera, una banda de Chicago y alguien que trafica con magia.",
+ d:"Riri Williams, una joven inventora que se fabrica su propia armadura, vuelve a Chicago y se mezcla con un grupo criminal que combina tecnología y magia.",
+ key:"Continúa a un personaje presentado en Wakanda Forever y presenta a un villano con mucho futuro.",
+ pre:"Mejor después de Black Panther: Wakanda Forever."}
+]},
+{h:"El multiverso se agrieta",y:"2025–2026",ik:"El reino cuántico esconde algo, los Guardianes cierran su historia, los skrulls se infiltran en la Tierra y la AVT se enfrenta a su mayor crisis.",intro:"El reino cuántico esconde algo, los Guardianes cierran su historia, los skrulls se infiltran en la Tierra y la AVT se enfrenta a su mayor crisis. Daredevil vuelve a Hell's Kitchen.",items:[
+{id:"antman3",k:"peli",t:"Ant-Man y la Avispa: Quantumanía",o:"Ant-Man and the Wasp: Quantumania",y:2023,f:"17 feb 2023",m:125,p:"Fase 5",i:"V",
+ fr:"Toda la familia Lang, atrapada en un mundo diminuto con un conquistador en el exilio.",
+ d:"Scott, Hope, Cassie y sus padres quedan atrapados en el reino cuántico, donde un conquistador exiliado busca la manera de escapar.",
+ key:"Lo último de la familia Lang, y una pieza del puzle multiversal.",
+ si:"Mira las dos escenas: la segunda enlaza con Loki, temporada 2.",
+ info:["Cassie cambia de actriz: desde aquí la interpreta Kathryn Newton. Es el mismo personaje.","Esta historia apuntaba a otro gran villano. Marvel cambió de planes en 2023, así que algún hilo queda sin continuación. No es que te hayas perdido nada."]},
+{id:"holiday",k:"esp",t:"Guardianes de la Galaxia: Especial felices fiestas",o:"The Guardians of the Galaxy Holiday Special",y:2022,f:"25 nov 2022",m:44,p:"Fase 4",i:"G",
+ fr:"Mantis y Drax bajan a la Tierra a buscarle el regalo perfecto a Quill.",
+ d:"Mantis y Drax viajan a la Tierra para conseguirle a Peter Quill el mejor regalo de Navidad posible.",
+ key:"Humor navideño; aporta un par de detalles a Guardianes Vol. 3."},
+{id:"gotg3",k:"peli",t:"Guardianes de la Galaxia Vol. 3",o:"Guardians of the Galaxy Vol. 3",y:2023,f:"5 may 2023",m:150,p:"Fase 5",i:"V",
+ fr:"Por fin, el pasado de Rocket. Ten pañuelos cerca.",
+ d:"Los Guardianes tienen que salvar la vida de Rocket, lo que los lleva a descubrir su origen y al científico que lo creó.",
+ key:"Cierra la historia de los Guardianes. De lo más emotivo de la saga.",
+ si:"Mira las dos escenas de los créditos."},
+{id:"secretinv",k:"serie",t:"Invasión secreta",o:"Secret Invasion",y:2023,f:"21 jun 2023",m:255,p:"Fase 5",i:"Z",
+ fr:"Furia vuelve a la Tierra. Cualquiera puede ser un skrull, empezando por quien menos te esperas.",
+ d:"Nick Furia vuelve a la Tierra para frenar a un grupo de skrulls rebeldes infiltrados en los puestos de poder.",
+ key:"Explica dónde está Furia y qué pasa con los skrulls en The Marvels."},
+{id:"marvels",k:"peli",t:"The Marvels",o:"The Marvels",y:2023,f:"10 nov 2023",m:105,p:"Fase 5",i:"V",
+ fr:"Tres heroínas que se intercambian de sitio cada vez que usan sus poderes.",
+ d:"Carol Danvers, Monica Rambeau y Kamala Khan intercambian sus posiciones cada vez que usan sus poderes, y tienen que aprender a luchar juntas contra una líder kree que busca venganza.",
+ key:"La continuación de Capitana Marvel y lo único que se ha contado de Carol desde Endgame.",
+ pre:"Conoces a Monica de Bruja Escarlata y Visión y a Kamala de Ms. Marvel.",
+ no:"La escena de mitad de créditos cruza con el universo de los X-Men de Fox, que llega en un desvío más adelante. Déjala para entonces: te la recuerdo allí.",
+ info:"De las más cortas de la saga."},
+{id:"loki2",k:"serie",t:"Loki, temporada 2",o:"Loki",y:2023,f:"5 oct 2023",m:297,p:"Fase 5",i:"R",
+ fr:"Loki salta sin control por el tiempo, y la AVT se cae a pedazos.",
+ d:"Loki salta sin control entre pasado, presente y futuro mientras intenta salvar la AVT de un colapso que amenaza a todo el multiverso.",
+ key:"Su final es el punto de partida del multiverso actual. Para muchos, el mejor cierre de un personaje del UCM.",
+ eps:["Ouroboros","De Brad en peor","1893","El corazón de la AVT","Ciencia / Ficción","Glorioso propósito"],epo:["Ouroboros","Breaking Brad","1893","Heart of the TVA","Science/Fiction","Glorious Purpose"],epm:[45,49,54,48,45,56]},
+{id:"whatif2",k:"serie",t:"¿Qué pasaría si...?, temporada 2",o:"What If...?",y:2023,f:"22 dic 2023",m:270,p:"Animación · multiverso",i:"G",
+ fr:"Más universos alternativos, con una heroína nueva que salta de uno a otro.",
+ d:"El Vigilante sigue enseñando versiones alternativas del UCM, mientras una heroína nacida en otro mundo empieza a viajar por el multiverso.",
+ key:"Opcional; prepara el cierre de la serie."},
+{id:"whatif3",k:"serie",t:"¿Qué pasaría si...?, temporada 3",o:"What If...?",y:2024,f:"22 dic 2024",m:240,p:"Animación · multiverso",i:"G",
+ fr:"El cierre del Vigilante y de sus universos imposibles.",
+ d:"Últimas historias alternativas y un cierre que reúne a varios personajes de las temporadas anteriores.",
+ key:"Opcional; cierra la serie."},
+{id:"marvelzombies",k:"serie",t:"Marvel Zombies",o:"Marvel Zombies",y:2025,f:"24 sep 2025",m:130,p:"Animación · otro universo",i:"G",
+ fr:"Un universo donde los héroes se comieron a los héroes.",
+ d:"En un universo arrasado por una plaga zombi, un grupo de héroes supervivientes busca una cura.",
+ key:"Continúa el episodio de los zombis de ¿Qué pasaría si...? Opcional y muy sangrienta.",
+ pre:"Mejor después del episodio 5 de ¿Qué pasaría si...?, temporada 1."},
+{id:"agatha",k:"serie",t:"Agatha, ¿quién si no?",o:"Agatha All Along",y:2024,f:"18 sep 2024",m:330,p:"Fase 5",i:"Z",
+ fr:"Una bruja sin poderes, un aquelarre de pega y un camino del que no todos vuelven.",
+ d:"Agatha Harkness, sin sus poderes, reúne un aquelarre para recorrer el Camino de las Brujas y recuperar lo que perdió.",
+ key:"Continúa Bruja Escarlata y Visión y ayuda con algún personaje de VisionQuest.",
+ pre:"Da por hecho que has visto Bruja Escarlata y Visión."},
+{id:"ddba1",k:"serie",t:"Daredevil: Born Again, temporada 1",o:"Daredevil: Born Again",y:2025,f:"4 mar 2025",m:400,p:"Fase 5",i:"Z",br:"hk",
+ fr:"Matt quiere colgar el traje. Fisk quiere la alcaldía.",
+ d:"Matt Murdock intenta dejar atrás a Daredevil mientras Wilson Fisk llega a la alcaldía de Nueva York con un plan para la ciudad.",
+ key:"Continúa la Daredevil de Netflix y recupera a Frank Castle.",
+ pre:"Sigue directamente desde Daredevil, temporada 3."}
+]}
+];
+
+const S3=[
+{h:"Desvío: los X-Men de Fox",y:"Otro universo · 1962–2029",mv:1,intro:"Antes de que los dos mundos choquen, toca conocer el universo de los X-Men que hizo Fox entre 2000 y 2020. Va por libre y tiene su propia línea temporal: Días del futuro pasado la reescribe, y lo de después sigue la historia nueva. Aquí va en el orden más habitual. Lo amarillo es lo que más pesa; lo gris, para completistas.",items:[
+{id:"xmenfc",k:"peli",t:"X-Men: Primera generación",o:"X-Men: First Class",y:2011,f:"3 jun 2011",m:131,p:"Fox · otro universo",i:"V",
+ fr:"Charles y Erik antes de ser el Profesor X y Magneto. Amigos, por ahora.",
+ d:"En 1962, en plena crisis de los misiles de Cuba, los jóvenes Charles Xavier y Erik Lehnsherr reúnen a los primeros mutantes para frenar a un antiguo nazi con poderes.",
+ key:"Presenta a los Xavier y Magneto jóvenes que vuelven en Días del futuro pasado. Le da mucho peso a la relación entre los dos.",
+ info:"Transcurre en 1962: es lo primero de este universo en el tiempo."},
+{id:"xmenorigins",k:"peli",t:"X-Men Orígenes: Lobezno",o:"X-Men Origins: Wolverine",y:2009,f:"1 may 2009",m:107,p:"Fox · otro universo",i:"G",
+ fr:"Un hermano salvaje, un experimento militar y unas garras de metal.",
+ d:"El pasado de Logan: su rivalidad con su hermano Victor y el experimento que le dio el esqueleto de adamantium y le robó la memoria.",
+ key:"El origen de Lobezno; muy criticada. Deadpool se burla de ella sin parar.",
+ info:"Sale una primera versión de Deadpool que el propio Deadpool reniega."},
+{id:"xmen1",k:"peli",t:"X-Men",o:"X-Men",y:2000,f:"14 jul 2000",m:104,p:"Fox · otro universo",i:"A",
+ fr:"Un mundo que teme a los mutantes. Uno quiere protegerlos; el otro, la guerra.",
+ d:"En un mundo que teme a los mutantes, el Profesor X dirige una escuela para protegerlos, mientras Magneto cree que la única salida es la guerra contra los humanos. En medio, Lobezno y Pícara buscan su sitio.",
+ key:"El universo de los X-Men que se cruza con el UCM, con los mismos actores de entonces.",
+ info:"No tiene escenas tras los créditos. Busca el cameo de Stan Lee: es fácil que se escape."},
+{id:"xmen2",k:"peli",t:"X-Men 2",o:"X2",y:2003,f:"2 may 2003",m:134,p:"Fox · otro universo",i:"A",
+ fr:"Un militar con una obsesión asalta la escuela. Toca aliarse con Magneto.",
+ d:"Un militar obsesionado con los mutantes asalta la escuela de Xavier, y los X-Men se ven obligados a aliarse con su enemigo, Magneto, para sobrevivir.",
+ key:"El corazón de la trilogía original; presenta a Rondador Nocturno.",
+ info:"No tiene escenas tras los créditos; fíjate bien en el plano final."},
+{id:"xmen3",k:"peli",t:"X-Men: La decisión final",o:"X-Men: The Last Stand",y:2006,f:"26 may 2006",m:105,p:"Fox · otro universo",i:"V",
+ fr:"Una cura para ser mutante. ¿Curarse o seguir siendo quien eres?",
+ d:"El descubrimiento de una cura para la mutación divide a los mutantes y desata una guerra abierta entre los X-Men y la Hermandad de Magneto.",
+ key:"Cierra la trilogía original y da protagonismo a Bestia.",
+ si:"Hay escena al final de los créditos."},
+{id:"wolverine2013",k:"peli",t:"Lobezno inmortal",o:"The Wolverine",y:2013,f:"26 jul 2013",m:126,p:"Fox · otro universo",i:"Z",
+ fr:"Logan en Japón, despidiéndose de un viejo conocido. Y su inmortalidad, en juego.",
+ d:"Logan viaja a Japón para despedirse de un hombre al que salvó en la Segunda Guerra Mundial y acaba en medio de una lucha de poder que pone en riesgo su inmortalidad.",
+ key:"Sigue a Lobezno después de La decisión final.",
+ si:"Escena a mitad de créditos: enlaza con Días del futuro pasado."},
+{id:"dofp",k:"peli",t:"X-Men: Días del futuro pasado",o:"X-Men: Days of Future Past",y:2014,f:"23 may 2014",m:132,p:"Fox · otro universo",i:"A",
+ fr:"Un futuro arrasado, una mente enviada a 1973 y una sola oportunidad de cambiarlo.",
+ d:"En un futuro dominado por los Centinelas, robots creados para cazar mutantes, Lobezno envía su mente a 1973 para impedir el suceso que lo desencadenó todo, con ayuda de las versiones jóvenes de Xavier y Magneto.",
+ key:"Une los dos repartos y cambia el destino de los X-Men originales. Para muchos, la mejor de Fox.",
+ pre:"Mezcla los dos repartos: ayuda haber visto Primera generación.",
+ si:"Escena poscréditos: un adelanto de X-Men: Apocalipsis.",
+ ver:"The Rogue Cut (2015): la versión extendida, con unos 17 minutos más y una trama recuperada de Pícara. Si no la encuentras, la de cine vale igual."},
+{id:"apocalypse",k:"peli",t:"X-Men: Apocalipsis",o:"X-Men: Apocalypse",y:2016,f:"27 may 2016",m:144,p:"Fox · otro universo",i:"G",
+ fr:"Despierta el primer mutante de la historia y no le gusta lo que ve.",
+ d:"En 1983 despierta Apocalipsis, el primer mutante, decidido a rehacer el mundo a su manera, y los jóvenes X-Men tienen que detenerlo.",
+ key:"Sigue la etapa joven, ya en la línea temporal nueva."},
+{id:"darkphoenix",k:"peli",t:"X-Men: Fénix Oscura",o:"Dark Phoenix",y:2019,f:"7 jun 2019",m:114,p:"Fox · otro universo",i:"G",
+ fr:"Una misión en el espacio, una fuerza cósmica y Jean Grey fuera de control.",
+ d:"Tras una misión en el espacio, Jean Grey absorbe una fuerza cósmica que la vuelve imparable y pone a los X-Men contra ella.",
+ key:"Cierra la etapa joven. Opcional."},
+{id:"newmutants",k:"peli",t:"Los nuevos mutantes",o:"The New Mutants",y:2020,f:"28 ago 2020",m:94,p:"Fox · otro universo",i:"G",
+ fr:"Cinco jóvenes mutantes encerrados en un hospital que esconde algo.",
+ d:"Cinco jóvenes mutantes retenidos en un hospital aislado descubren que su encierro esconde algo siniestro.",
+ key:"Terror juvenil; historia aparte, solo para completistas."},
+{id:"deadpool",k:"peli",t:"Deadpool",o:"Deadpool",y:2016,f:"12 feb 2016",m:108,p:"Fox · otro universo",i:"V",
+ fr:"Un mercenario bocazas, una cara destrozada y la cuarta pared hecha añicos.",
+ d:"Wade Wilson, un mercenario malhablado, se somete a un experimento para curarse un cáncer terminal y sale de él con un poder de regeneración, la cara destrozada y ganas de vengarse del que se lo hizo.",
+ key:"Presenta al protagonista de Deadpool y Lobezno y su manía de hablarle a la cámara.",
+ si:"Quédate hasta el final de los créditos: hay una escena de humor que anuncia la segunda.",
+ info:"Para adultos: violenta y muy malhablada."},
+{id:"deadpool2",k:"peli",t:"Deadpool 2",o:"Deadpool 2",y:2018,f:"18 may 2018",m:119,p:"Fox · otro universo",i:"V",
+ fr:"Deadpool monta un equipo. Lo que podría salir mal, sale peor.",
+ d:"Deadpool monta su propio equipo, la X-Force, para proteger a un chico mutante de Cable, un soldado que viaja desde el futuro para matarlo.",
+ key:"Varios de sus personajes y bromas reaparecen en Deadpool y Lobezno.",
+ si:"No te pierdas la escena de mitad de créditos: de las más celebradas de toda la saga.",
+ ver:"Existe la versión extendida «Super Duper Cut», con unos 15 minutos más y chistes nuevos. Mismo final; vale cualquiera."},
+{id:"logan",k:"peli",t:"Logan",o:"Logan",y:2017,f:"3 mar 2017",m:137,p:"Fox · otro universo",i:"V",
+ fr:"2029. Un Lobezno cansado, un Xavier enfermo y una niña con las mismas garras.",
+ d:"Con los mutantes casi extinguidos, un Lobezno envejecido cuida de un Charles Xavier enfermo, hasta que aparece una niña perseguida, Laura, con unas garras muy parecidas a las suyas.",
+ key:"La película más adulta de los X-Men, y presenta a Laura.",
+ info:["No tiene escenas tras los créditos.","Mucho más dura y adulta que el resto: más western que película de superhéroes."],
+ ver:"Existe Logan Noir, una versión en blanco y negro. La de color es la de referencia."}
+]},
+{h:"Los mundos chocan",y:"Fase 5 · el cruce de universos",intro:"Con los X-Men frescos, toca ver dónde se cruzan los dos mundos: primero la escena pendiente de The Marvels y después Deadpool y Lobezno, que lleva el choque al extremo.",items:[
+{id:"par-marvels",k:"par",pf:"marvels",t:"Escena de mitad de créditos de The Marvels",m:3,
+ d:"El primer cruce entre el UCM y el universo de los X-Men. Ahora que los conoces, ya puedes verla.",
+ info:"Pon The Marvels y salta al inicio de los créditos."},
+{id:"dpw",k:"peli",t:"Deadpool y Lobezno",o:"Deadpool & Wolverine",y:2024,f:"26 jul 2024",m:128,p:"Fase 5",i:"R",
+ fr:"Deadpool tiene que salvar su universo y necesita a un Lobezno. Le toca el peor de todos.",
+ d:"La AVT quiere borrar el universo de Deadpool, y él recluta a una variante de Lobezno para salvarlo en un viaje que los lleva al Vacío, el vertedero del multiverso.",
+ key:"Une el mundo de Fox con el UCM y pone en marcha piezas que se recogen en Doomsday.",
+ pre:"Con Deadpool, Deadpool 2 y Logan recién vistas, pillarás casi todos los guiños.",
+ si:"Hay un homenaje durante los créditos y una última escena al final."}
+]},
+{h:"Desvío: las variantes del Vacío",y:"Otros universos · 1998–2007 · opcional",mv:1,intro:"Opcional del todo, y mejor justo después de Deadpool y Lobezno: si te has quedado con ganas de saber de dónde salen algunas de sus sorpresas, aquí están sus películas antiguas, cada una en su propio universo. Si no, sáltate este bloque sin remordimientos.",items:[
+{id:"blade1",k:"peli",t:"Blade",o:"Blade",y:1998,f:"21 ago 1998",m:120,p:"New Line · otro universo",i:"G",
+ fr:"Medio hombre, medio vampiro, todo cuero y espada.",
+ d:"Blade, medio humano y medio vampiro, caza a los vampiros que se esconden en la noche de la ciudad mientras uno de ellos planea despertar a un dios de sangre.",
+ key:"El primer gran éxito de Marvel en el cine: sin Blade quizá no habría X-Men ni UCM.",
+ info:"Muy violenta y muy noventera."},
+{id:"blade2",k:"peli",t:"Blade II",o:"Blade II",y:2002,f:"22 mar 2002",m:117,p:"New Line · otro universo",i:"G",
+ fr:"Blade y los vampiros, en el mismo bando contra algo peor.",
+ d:"Blade se alía a regañadientes con los vampiros para combatir a una nueva especie que se alimenta de ellos.",
+ key:"Dirigida por Guillermo del Toro; la mejor de las tres."},
+{id:"blade3",k:"peli",t:"Blade: Trinity",o:"Blade: Trinity",y:2004,f:"8 dic 2004",m:113,p:"New Line · otro universo",i:"G",
+ fr:"Blade contra el primer vampiro de todos.",
+ d:"Blade se une a un grupo de cazadores de vampiros para enfrentarse a Drácula.",
+ key:"Cierra la trilogía."},
+{id:"dd2003",k:"peli",t:"Daredevil",o:"Daredevil",y:2003,f:"14 feb 2003",m:103,p:"Fox · otro universo",i:"G",
+ fr:"El otro Matt Murdock, y la primera Elektra.",
+ d:"Matt Murdock, abogado ciego, se enfrenta al Kingpin y se cruza con Elektra, una luchadora tan peligrosa como él.",
+ key:"Presenta a la Elektra de Jennifer Garner.",
+ ver:"Montaje del director (2004): media hora más, más adulta y mucho mejor que la versión de cine."},
+{id:"elektra",k:"peli",t:"Elektra",o:"Elektra",y:2005,f:"14 ene 2005",m:97,p:"Fox · otro universo",i:"G",
+ fr:"Una asesina con un encargo que no quiere cumplir.",
+ d:"La asesina Elektra recibe el encargo de matar a un padre y a su hija, y decide protegerlos.",
+ key:"Spin-off de Daredevil (2003), centrada en Elektra."},
+{id:"f4fox1",k:"peli",t:"Los 4 Fantásticos",o:"Fantastic Four",y:2005,f:"8 jul 2005",m:106,p:"Fox · otro universo",i:"G",
+ fr:"Una tormenta cósmica, cuatro astronautas y un Victor von Doom con traje y corbata.",
+ d:"Cuatro astronautas reciben poderes tras una tormenta cósmica y se enfrentan a Victor von Doom, el millonario que patrocinaba su misión.",
+ key:"La primera versión moderna del grupo y del Doctor Doom, con un joven Chris Evans como la Antorcha Humana."},
+{id:"f4fox2",k:"peli",t:"Los 4 Fantásticos y Silver Surfer",o:"Fantastic Four: Rise of the Silver Surfer",y:2007,f:"15 jun 2007",m:92,p:"Fox · otro universo",i:"G",
+ fr:"Una boda, un surfista plateado y el fin del mundo en el horizonte.",
+ d:"La boda de Reed y Sue se complica cuando un heraldo plateado llega a la Tierra anunciando su destrucción.",
+ key:"Continúa la anterior y cierra esta etapa."}
+]},
+{h:"Rumbo a Doomsday",y:"2026–2027",ik:"Se forman equipos nuevos, llega una familia de otro universo y alguien muy peligroso se fija en todos ellos. Al final recuperas las escenas nuevas de Endgame Encore, justo antes de la película.",intro:"Se forman equipos nuevos, llega una familia de otro universo, Hell's Kitchen sigue en guerra y alguien muy peligroso se fija en todos ellos. Al final recuperas las escenas nuevas de Endgame Encore, justo antes de la película.",items:[
+{id:"cap4",k:"peli",t:"Capitán América: Brave New World",o:"Captain America: Brave New World",y:2025,f:"14 feb 2025",m:118,p:"Fase 5",i:"A",
+ fr:"Un atentado en la Casa Blanca y alguien moviendo los hilos desde la sombra.",
+ d:"El nuevo Capitán América se ve envuelto en un incidente internacional tras un atentado en la Casa Blanca y tiene que descubrir quién mueve los hilos.",
+ key:"Deja el futuro de los Vengadores en el aire.",
+ pre:"Recupera personajes de El increíble Hulk y tira de algo que ocurre en Eternals.",
+ si:"Escena poscréditos imprescindible: una advertencia sobre lo que viene."},
+{id:"tbolts",k:"peli",t:"Thunderbolts*",o:"Thunderbolts*",y:2025,f:"2 may 2025",m:127,p:"Fase 5",i:"R",
+ fr:"Antihéroes con el pasado roto, metidos en la misma trampa. ¿Equipo? Ya se verá.",
+ d:"Un grupo de antihéroes y mercenarios cae en una trampa preparada por Valentina Allegra de Fontaine y tiene que colaborar para salir con vida.",
+ key:"Forma uno de los equipos que llegan a Doomsday. Ojo al asterisco del título.",
+ pre:"Da por hecho que recuerdas a Yelena, Alexei y Bucky, y lo que Valentina le contó a Yelena.",
+ si:"Mira las dos escenas. La del final de los créditos es imprescindible."},
+{id:"f4",k:"peli",t:"Los 4 Fantásticos: Primeros pasos",o:"The Fantastic Four: First Steps",y:2025,f:"25 jul 2025",m:115,p:"Fase 6 · otro universo",i:"R",
+ fr:"Años 60 retrofuturistas, la primera familia de Marvel y un devorador de mundos.",
+ d:"En una Tierra retrofuturista de los años 60, la primera familia de Marvel tiene que proteger su planeta de Galactus, un devorador de mundos, y de su heraldo, Silver Surfer.",
+ key:"El otro universo que entra en juego en Doomsday.",
+ si:"Mira las dos escenas: la de mitad de créditos es el adelanto más directo de lo que viene; la del final, un guiño.",
+ info:"Ocurre en otra Tierra, así que no busques cómo encaja en la cronología."},
+{id:"wonderman",k:"serie",t:"Wonder Man",o:"Wonder Man",y:2026,f:"27 ene 2026",m:250,p:"Fase 6",i:"G",
+ fr:"Un actor con poderes en Hollywood, donde los superhéroes están mal vistos.",
+ d:"Simon Williams, un actor con poderes que intenta triunfar en Hollywood, se presenta al casting del remake de una película de superhéroes.",
+ key:"Comedia sobre Hollywood; vuelve un viejo conocido de Iron Man 3 y Shang-Chi."},
+{id:"ddba2",k:"serie",t:"Daredevil: Born Again, temporada 2",o:"Daredevil: Born Again",y:2026,f:"24 mar 2026",m:400,p:"Fase 6",i:"Z",br:"hk",
+ fr:"Nueva York bajo el puño de Fisk. Matt no va a mirar hacia otro lado.",
+ d:"Matt Murdock y sus aliados plantan cara a una Nueva York cada vez más controlada por el alcalde Fisk.",
+ key:"Vuelve Jessica Jones, y desemboca en el especial de Punisher. La tercera temporada llega en 2027."},
+{id:"punisherolk",k:"esp",t:"The Punisher: One Last Kill",o:"The Punisher: One Last Kill",y:2026,f:"12 may 2026",m:51,p:"Fase 6",i:"Z",br:"hk",
+ fr:"Frank Castle busca algo más que venganza. La guerra no le deja.",
+ d:"Frank Castle busca un sentido a su vida más allá de la venganza, hasta que algo inesperado lo arrastra de nuevo a la lucha.",
+ key:"Lleva a Frank Castle hasta Spider-Man: Brand New Day.",
+ info:"Especial de una hora."},
+{id:"visionquest",k:"serie",t:"VisionQuest",o:"VisionQuest",y:2026,f:"13 oct 2026",m:451,p:"Fase 6",i:"A",
+ fr:"Visión, escondido del mundo, con precio a su cabeza y un viejo enemigo de vuelta.",
+ d:"Años después de Bruja Escarlata y Visión, Visión vive escondido hasta que alguien pone precio a su cabeza y tiene que huir con un chico misterioso ligado a su pasado, mientras Ultrón vuelve a cruzarse en su camino.",
+ key:"Cierra la historia que empezó con Bruja Escarlata y Visión, y su escena de los créditos enlaza con Doomsday.",
+ pre:"Da por hecho que has visto Bruja Escarlata y Visión. Agatha, ¿quién si no? ayuda con algún personaje.",
+ si:"Solo el último episodio tiene escena, a mitad de créditos. No te la saltes: conecta con Doomsday.",
+ info:"Los dos últimos episodios pasan de la hora.",
+ eps:["Sin ataduras","Teseo","Reinicio","Malware","Firewall","Bloqueo","Inmolación","Para siempre"],epo:["No Strings","Theseus","Reboot","Malware","Firewall","Deadlock","Immolation","Forever"],epm:[56,48,54,51,48,57,65,72]},
+{id:"spm4",k:"peli",t:"Spider-Man: Brand New Day",o:"Spider-Man: Brand New Day",y:2026,f:"31 jul 2026",m:145,p:"Fase 6",i:"R",
+ fr:"Spider-Man a pie de calle, y una amenaza que le obliga a replantearse quién es.",
+ d:"Peter Parker vive entregado a ser Spider-Man hasta que una nueva amenaza y unos cambios que no entiende lo obligan a replantearse quién es.",
+ key:"La última película antes de Doomsday, y la que deja a Bruce Banner justo donde lo recogen las escenas nuevas de Endgame Encore.",
+ pre:"Da por hecho que recuerdas el final de No Way Home. Frank Castle viene de la rama de Hell's Kitchen (Daredevil y The Punisher); si no la has visto, basta con saber que es un justiciero que no deja a nadie vivo.",
+ si:"En la versión de cine hay una sola escena, al final del todo de los créditos: espera hasta que la pantalla se quede en negro.",
+ ver:"Versión extendida «(Brand New) Brand New Day»: entre 7 y 10 minutos más y dos escenas nuevas en los créditos que conectan con Doomsday. Volvió a los cines el 4 de diciembre de 2026 y llega a Netflix en EE. UU. el 29 de diciembre. Si no la encuentras, la de cine vale."},
+{id:"encore",k:"par",pf:"av4",t:"Escenas nuevas de Endgame Encore",m:8,
+ d:"El epílogo que Encore añade tras la última escena de la película y sus escenas en los créditos, rodadas durante el rodaje de Doomsday. El puente oficial entre Endgame y Doomsday.",
+ info:["Pon Endgame Encore en la última escena de la Endgame original, donde paraste, y sigue hasta el último segundo de los créditos.","La versión de Disney+ trae las cuatro escenas nuevas; en los cines normales solo se vieron dos."],
+ pre:"Dan por hecho que has visto Loki, temporada 2, y Spider-Man: Brand New Day. Por eso van aquí."},
+{id:"doomsday",k:"peli",t:"Vengadores: Doomsday",o:"Avengers: Doomsday",y:2026,f:"18 dic 2026 (en España, 17 dic)",m:150,p:"Fase 6",i:"R",
+ fr:"Llega el Doctor Doom. Y esta vez no basta con un solo equipo.",
+ d:"Vengadores, Thunderbolts, Wakanda, los 4 Fantásticos y los X-Men de otro universo tienen que entenderse, aunque no todos se lleven bien, ante Victor von Doom, que llega con un plan a escala de todo el multiverso.",
+ key:"La primera mitad del final de la Saga del Multiverso: lo que pasa aquí sigue en Secret Wars.",
+ pre:"Llega con frescas las escenas de Endgame Encore, la del último episodio de VisionQuest y las de Brand New Day.",
+ si:"A mitad de los créditos hay un homenaje, no una escena. La única escena tras los créditos solo se proyectó en las salas Infinity Vision; habrá que ver si llega en la versión digital.",
+ info:"Ahora mismo, solo en cines. Quien te la recomiende con spoilers, que te los cuente después."}
+]}
+];
+const NEXT={t:"Vengadores: Secret Wars",o:"Avengers: Secret Wars",f:"17 dic 2027",date:"2027-12-17",id:"secretwars",
+ d:"El final de la Saga del Multiverso, a cargo de los mismos directores de Infinity War, Endgame y Doomsday.",
+ more:[["Daredevil: Born Again, temporada 3","Disney+, prevista para marzo de 2027"],["Tu amigo y vecino Spider-Man, temporada 2","Animación, Disney+, sin fecha"],["X-Men '97, temporada 3","Animación, Disney+, sin fecha"],["Marvel Zombies: The Winter Soldier","Animación, Disney+, sin fecha"],["Vengadores: Secret Wars","Cines, 17 de diciembre de 2027 (EE. UU.)"]]};
+const OUT=[
+ ["Agentes de S.H.I.E.L.D., Agent Carter e Inhumans","Series de ABC. Marvel no las incluye en su cronología oficial y el cine nunca las ha tenido en cuenta."],
+ ["Runaways, Cloak & Dagger y Helstrom","Series de Hulu y Freeform. Fuera de la cronología oficial y sin conexión con nada."],
+ ["Morbius, Madame Web y Kraven el cazador","El universo de villanos de Sony. No conectan con el UCM (Morbius lo intenta y sale peor)."],
+ ["Cuatro Fantásticos (2015)","El reinicio de Fox. No conecta con nada ni tuvo continuación."],
+ ["Spider-Man: Un nuevo universo y Cruzando el Multiverso","Animación de Sony en su propio universo. Joyas, pero otra historia (la tercera llega en junio de 2027)."],
+ ["X-Men '97 y Tu amigo y vecino Spider-Man","Animación de Marvel en universos aparte, sin relación con la trama."],
+ ["Team Thor y lo anterior a Blade","Los cortos de humor de Thor, y las películas de Marvel de los 80 y 90 (Howard, Capitán América de 1990, Punisher de 1989), además de Hulk (2003), Ghost Rider y los otros Punisher: ninguna cuenta para el UCM."]
+];
+
+
+</script>
+<script>
+"use strict";
+/* Copia del HTML original, antes de tocar nada: sirve para generar la versión con pósteres incluidos */
+const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+let EMB={};try{EMB=JSON.parse(document.getElementById("emb").textContent||"{}");}catch(e){}
+const ALT="https://media.themoviedb.org/t/p/w300_and_h450_bestv2/";
+/* Si falla image.tmdb.org, prueba el otro servidor de TMDB; si también falla, queda la carátula de texto */
+window.pf=img=>{const f=img.dataset.f;if(f&&!img.dataset.alt){img.dataset.alt="1";img.src=ALT+f;}else img.remove();};
+const $=id=>document.getElementById(id);
+const IMG="https://image.tmdb.org/t/p/";
+const SECTIONS=[...S1,...S2,...S3];
+const ALL=SECTIONS.flatMap(s=>s.items);
+const BYID=new Map(ALL.map(it=>[it.id,it]));
+SECTIONS.forEach((s,si)=>s.items.forEach(it=>{it.sec=si;}));
+ALL.forEach(it=>{
+ const e=EP[it.id];
+ if(e){if(!it.eps)it.eps=e.map(x=>x[0]);if(!it.epm)it.epm=e.map(x=>x[1]);}
+ if(it.eps&&it.epm&&it.epm.length===it.eps.length)it.m=it.epm.reduce((a,b)=>a+b,0);
+ if(it.eps&&!it.u)it.u=it.eps.length+(it.epl?" temporadas":" episodios");
+ it.tm=TM[it.id]||null;
+});
+const SW=new Date(2027,11,17),DAY=864e5;
+const TIER={
+ R:{n:"Imprescindible",c:"var(--tR)",r:5,d:"La columna vertebral de la saga. Si te lo saltas, te pierdes."},
+ A:{n:"Clave",c:"var(--tA)",r:4,d:"Pesa mucho en lo que viene: personajes y giros que vuelven."},
+ V:{n:"Recomendada",c:"var(--tV)",r:3,d:"Da contexto y presenta a gente que reaparece."},
+ Z:{n:"Complementaria",c:"var(--tZ)",r:2,d:"Historias paralelas con algún guiño posterior."},
+ G:{n:"Opcional",c:"var(--tG)",r:1,d:"Independiente o de otro universo. Para completistas."}};
+const TORD=["R","A","V","Z","G"];
+const LVL=[{v:1,n:"Todo"},{v:2,n:"Sin opcionales"},{v:3,n:"Desde recomendadas"},{v:4,n:"Lo clave"},{v:5,n:"Solo imprescindible"}];
+const KL={peli:"Película",serie:"Serie",esp:"Especial",par:"Escena pendiente"};
+const tierOf=it=>it.k==="par"?(BYID.get(it.pf)||{}).i:it.i;
+const col=it=>it.k==="par"?"var(--par)":TIER[tierOf(it)].c;
+
+const ICO={
+ no:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 2h7.4L22 8.3v7.4L15.7 22H8.3L2 15.7V8.3z" fill="var(--stop)"/><rect x="6.5" y="10.6" width="11" height="2.8" rx=".6" fill="#fff"/></svg>',
+ si:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--gr)"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#14181C"/></svg>',
+ pre:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--bl)"/><path d="M13.8 7.5 9.3 12l4.5 4.5" fill="none" stroke="#14181C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ rec:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--or)"/><path d="M12 6.5v6.5M12 16.6v.2" stroke="#14181C" stroke-width="2.6" stroke-linecap="round"/></svg>',
+ ver:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z" fill="var(--tA)"/></svg>',
+ info:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--dim)" stroke-width="1.8"/><path d="M12 10.5v6M12 7.2v.1" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ par:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6 3 12l8 6zM21 6l-8 6 8 6z" fill="currentColor"/></svg>',
+ book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+ note:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2"/></svg>',
+ film:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" stroke="currentColor" stroke-width="2"/></svg>',
+ tv:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3l3 4 3-4M8 22h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ portal:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+ list:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="4.5" width="3" height="3" rx=".5" fill="currentColor"/><rect x="3" y="10.5" width="3" height="3" rx=".5" fill="currentColor"/><rect x="3" y="16.5" width="3" height="3" rx=".5" fill="currentColor"/></svg>',
+ grid:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="5" height="7.5" rx="1" fill="currentColor"/><rect x="9.5" y="3" width="5" height="7.5" rx="1" fill="currentColor"/><rect x="16" y="3" width="5" height="7.5" rx="1" fill="currentColor"/><rect x="3" y="13.5" width="5" height="7.5" rx="1" fill="currentColor"/><rect x="9.5" y="13.5" width="5" height="7.5" rx="1" fill="currentColor"/><rect x="16" y="13.5" width="5" height="7.5" rx="1" fill="currentColor"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.4 8.6 1 12c1.4 3.4 5.5 7 11 7s9.6-3.6 11-7c-1.4-3.4-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill="currentColor"/></svg>',
+ prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+const KICO={peli:ICO.film,serie:ICO.tv,esp:ICO.star,par:ICO.par};
+
+/* Utilidades */
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const hm=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?(h+" h"+(r?" "+r+" min":"")):r+" min";};
+const today=()=>{const n=new Date();n.setHours(0,0,0,0);return n;};
+const daysLeft=()=>Math.round((SW-today())/DAY);
+const fdate=(ts,o)=>new Date(ts).toLocaleDateString("es-ES",o||{day:"numeric",month:"short"});
+const MES={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11};
+const rdOf=it=>{const m=/(\d{1,2}) ([a-z]{3}) (\d{4})/.exec(it.f||"");return m?new Date(+m[3],MES[m[2]],+m[1]).getTime():new Date(it.y||2100,0,1).getTime();};
+const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+
+/* Progreso: pasos «id» y episodios «id~n», con la fecha en que se marcaron */
+const KEY="marvel-orden-v1",NKEY=KEY+"-notes",OLD="rumbo-doomsday-v4";
+const EK=(id,n)=>id+"~"+n;
+const EPOF=new Map();ALL.forEach(it=>(it.eps||[]).forEach((_,i)=>EPOF.set(EK(it.id,i+1),[it,i+1])));
+const valid=k=>BYID.has(k)||EPOF.has(k);
+const SPLIT={ddnetflix:["dd1","dd2","dd3"],jessicajones:["jj1","jj2","jj3"],lukecage:["lc1","lc2"],ironfist:["if1","if2"],punishernf:["pun1","pun2"],whatif:["whatif1","whatif2","whatif3"]};
+function markAll(m,id,ts){const it=BYID.get(id);if(!it)return;if(!m.has(id))m.set(id,ts);(it.eps||[]).forEach((_,i)=>{const k=EK(id,i+1);if(!m.has(k))m.set(k,ts);});}
+/* Traduce marcas de la web antigua (Rumbo a Doomsday) a esta */
+function migrate(entries){
+ const m=new Map();
+ for(const [k,ts] of entries){
+  const [id,n]=String(k).split("~");
+  if(SPLIT[id]){if(n){const t=SPLIT[id][+n-1];if(t)markAll(m,t,ts);}else SPLIT[id].forEach(t=>markAll(m,t,ts));continue;}
+  if(valid(k))m.set(k,ts);
+ }
+ return m;
+}
+const persist=m=>store.set(KEY,JSON.stringify(Object.fromEntries(m)));
+function load(){
+ try{
+  const v=store.get(KEY);
+  if(v)return new Map(Object.entries(JSON.parse(v)).filter(([k])=>valid(k)).map(([k,ts])=>[k,+ts||0]));
+  const o=store.get(OLD);
+  if(o){const m=migrate(Object.entries(JSON.parse(o)).map(([k,ts])=>[k,+ts||0]));persist(m);return m;}
+ }catch(e){}
+ return new Map();
+}
+const fixNoteId=id=>SPLIT[id]?SPLIT[id][0]:id;
+function loadNotes(){
+ try{
+  let raw=store.get(NKEY),mig=false;
+  if(!raw){raw=store.get(OLD+"-notes");mig=!!raw;}
+  const m=new Map(Object.entries(JSON.parse(raw||"{}")).map(([id,t])=>[fixNoteId(id),t]).filter(([id,t])=>BYID.has(id)&&typeof t==="string"&&t.trim()));
+  if(mig)store.set(NKEY,JSON.stringify(Object.fromEntries(m)));
+  return m;
+ }catch(e){return new Map();}
+}
+let seen=load(),notes=loadNotes();
+const save=()=>persist(seen),saveNotes=()=>store.set(NKEY,JSON.stringify(Object.fromEntries(notes)));
+const epMin=(it,n)=>it.epm?it.epm[n-1]:Math.round(it.m/it.eps.length);
+const epsSeen=it=>(it.eps||[]).filter((_,i)=>seen.has(EK(it.id,i+1))).length;
+const nextEp=it=>{if(!it.eps)return 0;const i=it.eps.findIndex((_,i)=>!seen.has(EK(it.id,i+1)));return i<0?0:i+1;};
+const UNIT=it=>it.epl?"temporada":it.k==="esp"?"corto":"episodio";
+const keyMin=k=>{if(EPOF.has(k)){const [it,n]=EPOF.get(k);return epMin(it,n);}const it=BYID.get(k);return !it||it.eps?0:(it.m||0);};
+const pendMin=it=>seen.has(it.id)?0:it.eps?it.eps.reduce((a,_,i)=>a+(seen.has(EK(it.id,i+1))?0:epMin(it,i+1)),0):(it.m||0);
+
+/* Preferencias de la vista */
+const pref=(k,d,ok)=>{const v=store.get(KEY+"-"+k);return v!==null&&(!ok||ok.includes(v))?v:d;};
+let mode=pref("mode","list",["list","grid"]),order=pref("order","crono",["crono","estreno"]),kind=pref("kind","all",["all","peli","serie","esp"]);
+let lvl=+pref("lvl","1",["1","2","3","4","5"]),q="",esPost=pref("es","0")==="1";
+let showHK=pref("hk","0")==="1";
+const hideBox=$("hideDone");hideBox.checked=pref("h","0")==="1";$("showHK").checked=showHK;$("esPost").checked=esPost;
+
+/* Pósteres */
+const psrc=(f,w)=>EMB[f]||IMG+w+"/"+f;
+const posterFile=it=>{if(!it)return null;if(it.k==="par")return posterFile(BYID.get(it.pf));const t=it.tm;return t?(esPost&&t[3]?t[3]:t[2]):null;};
+function poster(it,w,extra){
+ const f=posterFile(it);
+ return `<span class="pst" style="--c:${col(it)}"><span class="fb">${esc(it.t)}</span>${f?`<img loading="lazy" decoding="async" alt="" data-f="${f}" src="${psrc(f,w)}" onerror="pf(this)">`:""}${it.k==="par"?`<span class="parov">${ICO.par}</span>`:""}${extra||""}</span>`;
+}
+
+/* Secciones según el orden elegido */
+function sections(){
+ if(order==="crono")return SECTIONS;
+ const its=ALL.filter(it=>it.k!=="par").slice().sort((a,b)=>rdOf(a)-rdOf(b)),out=[],idx=new Map();
+ its.forEach(it=>{
+  const yr=new Date(rdOf(it)).getFullYear(),k=yr<2008?"pre":String(yr);
+  if(!idx.has(k)){idx.set(k,{h:k==="pre"?"Antes del UCM":String(yr),y:k==="pre"?"1998–2007":"Estrenos de "+yr,items:[]});out.push(idx.get(k));}
+  idx.get(k).items.push(it);
+ });
+ out.forEach(s=>s.intro=s.items.length+(s.items.length===1?" título.":" títulos."));
+ return out;
+}
+const inBranch=it=>showHK||it.br!=="hk";
+const inScope=it=>inBranch(it)&&(TIER[tierOf(it)].r>=lvl)&&(kind==="all"||(kind==="peli"?(it.k==="peli"||it.k==="par"):it.k===kind));
+const hay=it=>it._s||(it._s=norm([it.t,it.o,it.fr,it.d,it.key,it.p].join(" ")));
+const matches=it=>!q||q.split(/\s+/).every(w=>hay(it).includes(w));
+
+/* Chips */
+function phaseChip(p){
+ if(!p)return "";
+ const m=/Fase (\d)/.exec(p),other=/otro universo|multiverso/.test(p),nfx=/Netflix/.test(p);
+ const segs=m?`<span class="segs" aria-hidden="true">${[1,2,3,4,5,6].map(i=>`<i${i<=+m[1]?' class="on"':""}></i>`).join("")}</span>`:"";
+ return `<span class="chip${other?" mvc":""}${nfx?" nfx":""}"${m?` title="Fase ${m[1]} de 6 del UCM"`:""}>${segs}${other&&!m?ICO.portal:""}${esc(p)}</span>`;
+}
+const tierChip=it=>{const t=TIER[tierOf(it)];return `<span class="tier" style="--c:${t.c}"><i></i>${t.n}</span>`;};
+const kindChip=it=>`<span class="chip">${KICO[it.k]}${KL[it.k]}</span>`+(it.br==="hk"&&!/Netflix/.test(it.p||"")?`<span class="chip hk">Hell's Kitchen</span>`:"");
+const durTxt=it=>it.k==="serie"||it.eps&&it.k!=="peli"?`${it.u} · ${hm(it.m)}`:hm(it.m);
+
+/* Fila de la lista */
+let vis=[],scope=[],curId=null,secN=0;
+function subLine(it){
+ const p=[];
+ if(it.k!=="par")p.push(`<span>${esc(durTxt(it))}</span>`);
+ if(it.no)p.push(`<span class="ic no">${ICO.no}Para en los créditos</span>`);
+ else if(it.si)p.push(`<span class="ic si">${ICO.si}Escenas en créditos</span>`);
+ if(it.pre)p.push(`<span class="ic pre">${ICO.pre}Antes de verla</span>`);
+ if(it.ver)p.push(`<span class="ic ver">${ICO.ver}Versión</span>`);
+ if(notes.has(it.id))p.push(`<span class="ic nt">${ICO.note}Notas</span>`);
+ const done=seen.has(it.id),part=!done&&it.eps?epsSeen(it):0;
+ if(done){const ts=seen.get(it.id);p.push(`<span style="color:var(--gr);font-weight:600">${ts?"Visto el "+fdate(ts):"Visto"}</span>`);}
+ else if(part)p.push(`<span class="epp">${part} de ${it.eps.length} ${UNIT(it)}s</span>`);
+ return `<div class="sub">${p.join("")}</div>`;
+}
+function rowEl(it){
+ const li=document.createElement("li"),done=seen.has(it.id);
+ li.className="row"+(it.k==="par"?" par":"")+(done?" done":"")+(it.id===curId?" current":"");
+ li.dataset.id=it.id;li.style.setProperty("--c",col(it));li.tabIndex=0;
+ li.setAttribute("aria-label",`${it.num}. ${it.t}. ${KL[it.k]}. Abrir ficha`);
+ const head=it.k==="par"
+  ?`<div class="meta"><span class="here">Te toca</span><span class="parl">${ICO.par}Recupera escena pendiente</span>${tierChip(it)}</div><h3 class="t">${esc(it.t)}</h3><p class="fr" style="font-style:normal;font-family:var(--sans);font-size:14px">${esc(it.d)}</p>`
+  :`<div class="meta"><span class="here">Te toca</span>${tierChip(it)}${kindChip(it)}${phaseChip(it.p)}</div><h3 class="t">${esc(it.t)}<span class="yr">${it.y}</span></h3><p class="fr">${esc(it.fr)}</p>`;
+ li.innerHTML=`<span class="n">${it.num}</span>${poster(it,"w185")}<div>${head}${subLine(it)}</div><input type="checkbox" class="eye" ${done?"checked":""} aria-label="Marcar como visto: ${esc(it.t)}" title="Marcar como visto">`;
+ return li;
+}
+function cellEl(it){
+ const li=document.createElement("li"),done=seen.has(it.id);
+ li.className="cell"+(it.k==="par"?" par":"")+(done?" done":"")+(it.id===curId?" current":"");
+ li.dataset.id=it.id;li.style.setProperty("--c",col(it));li.tabIndex=0;
+ li.setAttribute("aria-label",`${it.num}. ${it.t}. Abrir ficha`);
+ const b=(it.no?ICO.no:"")+(it.k==="par"?"":"");
+ li.innerHTML=poster(it,"w342",`<span class="num">${it.num}</span>${b?`<span class="badges">${b}</span>`:""}<span class="tb"></span><input type="checkbox" class="eye" ${done?"checked":""} aria-label="Marcar como visto: ${esc(it.t)}">`)+`<div class="cap">${esc(it.t)}${it.y&&it.k!=="par"?` <span>${it.y}</span>`:""}</div>`;
+ return li;
+}
+const itemEl=it=>mode==="grid"?cellEl(it):rowEl(it);
+
+/* Pintado */
+const VIEWNOTE={
+ crono:"Orden cronológico: según cuándo ocurre cada historia. Los universos de Sony y Fox van como desvíos, justo antes de donde el UCM los necesita.",
+ estreno:"Orden de estreno: tal y como llegaron a cines y plataformas. Las escenas pendientes no aparecen aquí: en este orden, cada escena se ve con su película."};
+function render(){
+ const main=$("list");main.innerHTML="";vis=[];scope=[];
+ const S=sections();secN=S.length;let n=0;
+ S.forEach(s=>s.items.forEach(it=>{if(inBranch(it))it.num=++n;}));
+ S.forEach((s,si)=>s.items.forEach(it=>{it.tr=si;if(inScope(it))scope.push(it);}));
+ curId=(scope.find(it=>!seen.has(it.id))||{}).id||null;
+ S.forEach((s,si)=>{
+  const its=s.items.filter(it=>inScope(it)&&matches(it));if(!its.length)return;
+  const sec=document.createElement("section");sec.className="tramo"+(s.mv?" mv":"");sec.dataset.si=si;
+  sec.innerHTML=`<div class="th"><span class="no">${si+1}</span><small>${s.mv?`<span class="mvlab">${ICO.portal}Desvío al multiverso</span> · `:""}${order==="crono"?"Tramo":"Bloque"} ${si+1} de ${S.length} · ${esc(s.y)}</small><h2>${esc(!showHK&&s.hk?s.hk:s.h)}</h2><span class="cnt"></span></div><p class="intro">${esc(!showHK&&s.ik?s.ik:s.intro)}</p>`;
+  const ol=document.createElement("ol");ol.className=mode==="grid"?"grid":"list";
+  its.forEach(it=>{vis.push(it);ol.appendChild(itemEl(it));});
+  sec.appendChild(ol);main.appendChild(sec);
+ });
+ if(!vis.length)main.innerHTML=`<p class="empty">No hay nada que coincida con la búsqueda o los filtros.</p>`;
+ $("viewNote").textContent=VIEWNOTE[order]+(showHK?" La rama de Hell's Kitchen (Netflix, Daredevil y Punisher) está a la vista: va por su lado y no toca la trama principal.":" La rama de Hell's Kitchen (Netflix, Daredevil y Punisher) está oculta: actívala arriba si algún día te apetece.");
+ document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===mode)));
+ document.querySelectorAll("#order button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.o===order)));
+ document.querySelectorAll("#kind button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===kind)));
+ document.querySelectorAll("#lvl button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.l===lvl)));
+ fillUpto();update();
+}
+function refreshItem(id){
+ const el=document.querySelector(`#list [data-id="${id}"]`);if(!el)return;
+ const it=BYID.get(id);el.replaceWith(itemEl(it));
+}
+
+/* Cabecera, contadores y «te toca» */
+function update(){
+ const prevCur=curId;
+ curId=(scope.find(it=>!seen.has(it.id))||{}).id||null;
+ if(prevCur!==curId){[prevCur,curId].forEach(id=>id&&refreshItem(id));}
+ const done=scope.filter(it=>seen.has(it.id)),pct=scope.length?done.length/scope.length:0;
+ $("prog").textContent=done.length+"/"+scope.length;
+ $("bar").innerHTML=TORD.map(t=>{const x=done.filter(it=>tierOf(it)===t).length;return x?`<i style="width:${x/scope.length*100}%;background:${TIER[t].c}"></i>`:"";}).join("");
+ $("logoProg").setAttribute("stroke-dasharray",pct*100+" 100");
+ const pend=scope.reduce((a,it)=>a+pendMin(it),0);
+ $("hrs").textContent=pend?Math.max(1,Math.round(pend/60)):0;
+ const dl=daysLeft();
+ $("days").textContent=dl>0?dl:dl===0?"¡Hoy!":"Ya";
+ $("daysLbl").textContent=dl>0?(dl===1?"día":"días")+" para Secret Wars":"Secret Wars ya está en cines";
+ if(!pend){$("pace").textContent="¡Listo!";$("paceLbl").textContent="lo tienes todo visto";}
+ else if(dl>0){$("pace").textContent=hm(Math.max(1,Math.ceil(pend/dl)));$("paceLbl").textContent="al día para llegar con todo visto";}
+ else{$("pace").textContent="–";$("paceLbl").textContent="sin prisa";}
+ forecast(pend,dl);
+ document.querySelectorAll("#list section.tramo").forEach(sec=>{
+  const ids=[...sec.querySelectorAll("[data-id]")].map(e=>e.dataset.id),x=ids.filter(id=>seen.has(id)).length,c=sec.querySelector(".cnt");
+  c.textContent=x+"/"+ids.length+" vistos";c.classList.toggle("full",ids.length>0&&x===ids.length);
+ });
+ const h=hideBox.checked;
+ document.querySelectorAll("#list [data-id]").forEach(el=>el.hidden=h&&seen.has(el.dataset.id));
+ document.querySelectorAll("#list section.tramo").forEach(s=>s.hidden=h&&!s.querySelector("[data-id]:not([hidden])"));
+ nextCard();
+}
+function nextCard(){
+ const it=curId&&BYID.get(curId),w=$("where");
+ $("nextWrap").hidden=!it;w.hidden=!it;
+ if(!it)return;
+ const ne=nextEp(it),S=sections();
+ $("nextCard").style.setProperty("--c",col(it));
+ $("nextCard").innerHTML=`${poster(it,"w185")}<span><small>Te toca · nº ${it.num}${ne?` · ${UNIT(it)} ${ne} de ${it.eps.length}`:""}</small><span class="nt">${esc(it.t)}${it.y&&it.k!=="par"?` <span style="font-family:var(--sans);font-weight:400;font-size:.7em;color:var(--muted)">${it.y}</span>`:""}</span><span class="nf">${esc(it.fr||it.d)}</span><span class="nm">${it.k==="par"?"Escena pendiente":esc(durTxt(it))}${it.no?" · Para en los créditos":""}${it.pre?" · Ojo antes de verla":""} · Ver ficha</span></span>`;
+ $("nextMark").textContent=ne?`Ya he visto ${it.epl?"la temporada":it.k==="esp"?"el corto":"el episodio"} ${ne}`:"Ya lo he visto";
+ $("nextMark").dataset.ep=ne||"";
+ w.innerHTML=`<span class="pin"></span><span>Te toca el <b>nº ${it.num}: ${esc(it.t)}${ne?` · ${UNIT(it)} ${ne}`:""}</b> · ${order==="crono"?"Tramo":"Bloque"} ${it.tr+1} de ${S.length}</span>`;
+}
+function forecast(pend,dl){
+ const el=$("forecast");
+ if(!pend||dl<=0){el.textContent="";return;}
+ const now=Date.now(),W=14*DAY,stamps=[...seen].filter(([,ts])=>ts>0);
+ if(!stamps.length){el.textContent="Ve marcando lo que ves y aquí calcularé a qué ritmo vas. Sin prisa: lo importante es disfrutarlo.";return;}
+ const recent=stamps.filter(([,ts])=>ts>=now-W);
+ if(!recent.length){el.textContent="Llevas más de dos semanas sin marcar nada. Cuando retomes, volveré a calcular tu ritmo.";return;}
+ const first=Math.min(...recent.map(([,ts])=>ts)),span=Math.min(14,Math.max(1,(now-first)/DAY));
+ const rate=recent.reduce((a,[k])=>a+keyMin(k),0)/span;
+ if(rate<=0){el.textContent="";return;}
+ const need=Math.ceil(pend/rate),end=today();end.setDate(end.getDate()+need);
+ const gap=dl-need,d=n=>n+(n===1?" día":" días");
+ el.innerHTML=`A tu ritmo de estos días (≈ ${hm(Math.max(1,rate))} al día) lo terminarías el <b>${fdate(end,{day:"numeric",month:"long",year:"numeric"})}</b>: `+(gap>=0?`<span class="ok">${d(gap)} antes de Secret Wars</span>.`:`algo después del estreno de Secret Wars, y no pasa nada.`);
+}
+function fillUpto(){
+ const sel=$("upto");
+ sel.innerHTML=scope.map(it=>`<option value="${it.id}">${it.num}. ${esc(it.t)}</option>`).join("");
+ const nx=scope.findIndex(it=>!seen.has(it.id));
+ if(nx>0)sel.value=scope[nx-1].id;else if(nx<0&&scope.length)sel.value=scope[scope.length-1].id;
+}
+
+/* Marcar */
+function setStep(id,on,ts){
+ const it=BYID.get(id);
+ if(on){if(!seen.has(id))seen.set(id,ts);}else seen.delete(id);
+ (it.eps||[]).forEach((_,i)=>{const k=EK(id,i+1);if(on){if(!seen.has(k))seen.set(k,ts);}else seen.delete(k);});
+}
+function after(id){save();refreshItem(id);update();if(fichaOpen()&&fid===id)renderFicha();}
+function toggle(id,on){
+ const before=new Map(seen);setStep(id,on,Date.now());after(id);
+ toast((on?"Visto: ":"Desmarcado: ")+BYID.get(id).t,"Deshacer",()=>{seen=before;save();render();if(fichaOpen())renderFicha();});
+}
+function epToggle(id,n,on){
+ const it=BYID.get(id),before=new Map(seen),now=Date.now();
+ if(on)seen.set(EK(id,n),now);else seen.delete(EK(id,n));
+ const all=epsSeen(it)===it.eps.length;
+ if(all){if(!seen.has(id))seen.set(id,now);}else seen.delete(id);
+ after(id);
+ const msg=on&&all&&!before.has(id)?"Completado: "+it.t:(on?"Visto: ":"Desmarcado: ")+it.t+" · "+UNIT(it)+" "+n;
+ toast(msg,"Deshacer",()=>{seen=before;save();render();if(fichaOpen())renderFicha();});
+}
+
+/* Ficha */
+const dlg=$("ficha"),fx=$("fx");let fid=null,fnt;
+const fichaOpen=()=>dlg.open;
+function openFicha(id){fid=id;renderFicha();if(!dlg.open)dlg.showModal();fx.scrollTop=0;}
+function renderFicha(){
+ const it=BYID.get(fid);if(!it)return;
+ const done=seen.has(it.id),ts=seen.get(it.id),i=vis.findIndex(v=>v.id===it.id);
+ const prev=i>0?vis[i-1]:null,next=i>=0&&i<vis.length-1?vis[i+1]:null;
+ const f=posterFile(it),S=sections(),sec=S[it.tr]||{h:""};
+ const cue=(cls,ic,label,txt)=>`<div class="cue ${cls}">${ic}<span>${label?`<b>${label}</b> `:""}${esc(txt)}</span></div>`;
+ let cues="";
+ if(it.pre)cues+=cue("pre",ICO.pre,"Antes de verla.",it.pre);
+ if(it.rec)cues+=cue("rec",ICO.rec,"Fíjate.",it.rec);
+ if(it.no)cues+=cue("no",ICO.no,"Para en los créditos.",it.no);
+ if(it.si)cues+=cue("si",ICO.si,"Quédate.",it.si);
+ if(it.ver)cues+=cue("ver",ICO.ver,"Versión recomendada.",it.ver);
+ [].concat(it.info||[]).forEach(x=>cues+=cue("info",ICO.info,"",x));
+ const par=it.k==="par"?BYID.get(it.pf):null;
+ let eps="";
+ if(it.eps){
+  const n=it.eps.length,x=epsSeen(it),nx=nextEp(it);
+  const bar=it.eps.map((_,k)=>`<i${seen.has(EK(it.id,k+1))?' class="on"':""}></i>`).join("");
+  const lis=it.eps.map((t,k)=>{const on=seen.has(EK(it.id,k+1));return `<li class="ep${on?" on":""}${nx===k+1&&!done?" nx":""}"><label><input type="checkbox" class="eye" data-ep="${k+1}" ${on?"checked":""} aria-label="${esc((it.epl?"":UNIT(it)+" "+(k+1)+": ")+t)}"><span class="epn">${k+1}</span><span class="ept"${it.epo?` title="${esc(it.epo[k])}"`:""}>${esc(t)}</span><span class="epm">${it.epl?hm(epMin(it,k+1)):epMin(it,k+1)+" min"}</span></label></li>`;}).join("");
+  eps=`<details class="dd eps${x===n?" full":""}" open><summary>${ICO.tv}${it.epl||(it.k==="esp"?"Cortos":"Episodios")}<span class="epbar" aria-hidden="true">${bar}</span><span class="epc">${x}/${n}</span></summary><ol class="eplist">${lis}</ol></details>`;
+ }
+ const spo=it.sp?`<details class="dd spo"${done?" open":""}><summary>${ICO.book}Qué pasa<small>${done?"":"· destripa la historia; ábrelo solo si ya la has visto"}</small></summary><p>${esc(it.sp)}</p>${it.pt?`<p class="pt"><b>Cómo queda todo:</b> ${esc(it.pt)}</p>`:""}</details>`:"";
+ const nt=notes.get(it.id)||"",nf=nt.split("\n")[0];
+ const notesH=`<details class="dd notes${nt?" has":""}"${nt?" open":""}><summary>${ICO.note}Mis notas<small>${nt?"":"· lo que te ha gustado, dudas, teorías…"}</small></summary><textarea aria-label="Mis notas sobre ${esc(it.t)}" placeholder="Lo que te ha gustado, dudas, detalles en los que fijarte, teorías...">${esc(nt)}</textarea><span class="saved" aria-live="polite"></span></details>`;
+ const link=it.tm?`https://www.themoviedb.org/${it.tm[0]==="t"?"tv":"movie"}/${it.tm[1]}`:par&&par.tm?`https://www.themoviedb.org/movie/${par.tm[1]}`:"";
+ const metaLine=it.k==="par"?`Escena pendiente de ${esc(par?par.t:"")} · unos ${it.m} min`:`${it.o&&it.o!==it.t?esc(it.o)+" · ":""}Estreno: ${esc(it.f)} · ${esc(durTxt(it))}`;
+ fx.style.setProperty("--c",col(it));
+ fx.innerHTML=`<div class="bd">${f?`<img alt="" data-f="${f}" src="${psrc(f,"w185")}" onerror="pf(this)">`:""}</div>
+ <div class="fbar"><div class="grp"><button class="ib" data-nav="-1" ${prev?"":"disabled"} aria-label="Anterior${prev?": "+esc(prev.t):""}" title="${prev?esc(prev.t):""}">${ICO.prev}</button><button class="ib" data-nav="1" ${next?"":"disabled"} aria-label="Siguiente${next?": "+esc(next.t):""}" title="${next?esc(next.t):""}">${ICO.next}</button></div><button class="ib" data-x aria-label="Cerrar">${ICO.x}</button></div>
+ <div class="fbody">
+  <div class="fside">${poster(it,"w500")}<div><button class="seenbtn" aria-pressed="${done}">${ICO.eye}${done?"Visto":"Marcar como visto"}</button><span class="when">${done?(ts?"Visto el "+fdate(ts,{day:"numeric",month:"long",year:"numeric"}):"Visto"):it.eps&&epsSeen(it)?`${epsSeen(it)} de ${it.eps.length} ${UNIT(it)}s`:""}</span>${link?`<div class="tmdb"><a href="${link}" target="_blank" rel="noopener">Ver en TMDB</a></div>`:""}</div></div>
+  <div class="fmain">
+   <div class="fk">Nº ${it.num||"–"} · ${order==="crono"?"Tramo":"Bloque"} ${it.tr+1}: ${esc(!showHK&&sec.hk?sec.hk:sec.h)}</div>
+   <h2>${esc(it.t)}${it.y&&it.k!=="par"?`<span class="yr">${it.y}</span>`:""}</h2>
+   <div class="orig">${metaLine}</div>
+   <div class="meta">${tierChip(it)}${it.k==="par"?"":kindChip(it)+phaseChip(it.p)}</div>
+   ${it.fr?`<p class="ffr">${esc(it.fr)}</p>`:""}
+   <div class="fsec"><h3>${it.k==="par"?"Qué es":"De qué va"}</h3><p>${esc(it.d)}</p></div>
+   ${it.key?`<div class="fsec"><h3>Por qué importa</h3><p>${esc(it.key)}</p></div>`:""}
+   ${cues?`<div class="cues">${cues}</div>`:""}
+   ${eps}${spo}${notesH}
+   <p class="fpos">${prev?`Antes: ${esc(prev.t)}`:"Es lo primero de la lista"}${next?` · Después: ${esc(next.t)}`:" · Es lo último de la lista"}</p>
+  </div>
+ </div>`;
+ fx.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>nav(+b.dataset.nav)));
+ fx.querySelector("[data-x]").addEventListener("click",()=>dlg.close());
+ fx.querySelector(".seenbtn").addEventListener("click",()=>{toggle(it.id,!seen.has(it.id));const b=fx.querySelector(".seenbtn");if(b)b.focus({preventScroll:true});});
+ fx.querySelectorAll(".ep .eye").forEach(c=>c.addEventListener("change",e=>{const y=fx.scrollTop,n=+e.target.dataset.ep;epToggle(it.id,n,e.target.checked);fx.scrollTop=y;const c=fx.querySelector(`.ep .eye[data-ep="${n}"]`);if(c)c.focus({preventScroll:true});}));
+ const ta=fx.querySelector(".notes textarea"),ok=fx.querySelector(".notes .saved");
+ ta.addEventListener("input",()=>{clearTimeout(fnt);ok.textContent="Guardando…";fnt=setTimeout(()=>{
+  const v=ta.value;if(v.trim())notes.set(it.id,v);else notes.delete(it.id);saveNotes();ok.textContent="Guardado";
+  fx.querySelector(".notes").classList.toggle("has",!!v.trim());refreshItem(it.id);
+ },450);});
+}
+function nav(d){const i=vis.findIndex(v=>v.id===fid),n=vis[i+d];if(n){fid=n.id;renderFicha();fx.scrollTop=0;}}
+document.addEventListener("keydown",e=>{
+ if(!dlg.open)return;
+ if(e.target.closest&&e.target.closest("textarea,input[type=search]"))return;
+ if(e.key==="ArrowLeft"){e.preventDefault();nav(-1);}else if(e.key==="ArrowRight"){e.preventDefault();nav(1);}
+});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+dlg.addEventListener("close",()=>{const el=document.querySelector(`#list [data-id="${fid}"]`);if(el){el.focus({preventScroll:true});}});
+
+/* Clics en la lista */
+$("list").addEventListener("click",e=>{
+ const el=e.target.closest("[data-id]");if(!el)return;
+ if(e.target.classList.contains("eye"))return;
+ openFicha(el.dataset.id);
+});
+$("list").addEventListener("change",e=>{
+ if(!e.target.classList.contains("eye"))return;
+ const el=e.target.closest("[data-id]");if(el)toggle(el.dataset.id,e.target.checked);
+});
+$("list").addEventListener("keydown",e=>{
+ if(e.target.matches&&e.target.matches("[data-id]")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openFicha(e.target.dataset.id);}
+});
+
+/* Controles */
+$("mode").innerHTML=`<button data-m="list" aria-pressed="false">${ICO.list}Lista</button><button data-m="grid" aria-pressed="false">${ICO.grid}Pósteres</button>`;
+$("lvl").innerHTML=LVL.map(l=>`<button data-l="${l.v}" aria-pressed="false" title="${esc(l.n)}"><span class="ds">${TORD.filter(t=>TIER[t].r>=l.v).map(t=>`<span class="d" style="--c:${TIER[t].c}"></span>`).join("")}</span>${esc(l.n)}</button>`).join("");
+document.querySelectorAll("#mode button").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.m;store.set(KEY+"-mode",mode);render();}));
+document.querySelectorAll("#order button").forEach(b=>b.addEventListener("click",()=>{order=b.dataset.o;store.set(KEY+"-order",order);render();scrollToList();}));
+document.querySelectorAll("#kind button").forEach(b=>b.addEventListener("click",()=>{kind=b.dataset.k;store.set(KEY+"-kind",kind);render();}));
+document.querySelectorAll("#lvl button").forEach(b=>b.addEventListener("click",()=>{lvl=+b.dataset.l;store.set(KEY+"-lvl",String(lvl));render();}));
+let qt;$("q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{q=norm(e.target.value.trim());render();},140);});
+hideBox.addEventListener("change",()=>{store.set(KEY+"-h",hideBox.checked?"1":"0");update();});
+$("showHK").addEventListener("change",e=>{showHK=e.target.checked;store.set(KEY+"-hk",showHK?"1":"0");render();});
+$("esPost").addEventListener("change",e=>{esPost=e.target.checked;store.set(KEY+"-es",esPost?"1":"0");render();renderFinal();});
+const scrollToList=()=>{const y=$("list").getBoundingClientRect().top+scrollY-($("controls").offsetHeight+10);if(scrollY>y)scrollTo({top:y});};
+function goTo(id){
+ const el=document.querySelector(`#list [data-id="${id}"]`);if(!el)return;
+ el.hidden=false;el.closest("section").hidden=false;
+ el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+ el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
+}
+$("nextCard").addEventListener("click",()=>curId&&openFicha(curId));
+$("nextGo").addEventListener("click",()=>curId&&goTo(curId));
+$("where").addEventListener("click",()=>curId&&goTo(curId));
+$("nextMark").addEventListener("click",e=>{if(!curId)return;const ep=+e.currentTarget.dataset.ep;if(ep)epToggle(curId,ep,true);else toggle(curId,true);});
+$("uptoBtn").addEventListener("click",()=>{
+ const id=$("upto").value,idx=scope.findIndex(it=>it.id===id);if(idx<0)return;
+ const before=new Map(seen);scope.slice(0,idx+1).forEach(it=>setStep(it.id,true,0));save();render();
+ toast("Marcado todo hasta el nº "+BYID.get(id).num+".","Deshacer",()=>{seen=before;save();render();});
+});
+
+/* Leyenda, final y fuera de la lista */
+$("tiersK").innerHTML=TORD.map(t=>`<div class="tierk" style="--c:${TIER[t].c}"><span class="sw"></span><span><b>${TIER[t].n}</b>${TIER[t].d}</span></div>`).join("");
+$("cuesK").innerHTML=[[ICO.no,"Para en los créditos: esa escena, más tarde"],[ICO.si,"Hay escenas en los créditos que sí toca ver"],[ICO.pre,"Antes de verla: lo que conviene tener fresco"],[ICO.ver,"Hay una versión mejor o más completa"],[`<span style="color:var(--par);display:inline-flex">${ICO.par}</span>`,"Escena pendiente que toca recuperar"],[`<span style="color:var(--bl);display:inline-flex">${ICO.portal}</span>`,"Desvío a otro universo"]].map(([i,t])=>`<span>${i}${t}</span>`).join("");
+function renderFinal(){
+ const t=TM[NEXT.id],f=t?(esPost&&t[3]?t[3]:t[2]):null,dl=daysLeft();
+ $("final").innerHTML=`<span class="pst" style="--c:var(--or)"><span class="fb">${esc(NEXT.t)}</span>${f?`<img loading="lazy" alt="" data-f="${f}" src="${psrc(f,"w342")}" onerror="pf(this)">`:""}</span>
+ <div><span class="k">Próximamente</span><span class="ttl">${esc(NEXT.t)}</span><p>${esc(NEXT.d)}</p><p class="cd">${dl>0?`Faltan <b>${dl}</b> días (${esc(NEXT.f)}, EE. UU.).`:"Ya en cines."}</p>
+ <ul class="coming">${NEXT.more.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul></div>`;
+}
+$("outList").innerHTML=OUT.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join("");
+
+/* Copia con los pósteres dentro (en data URI), para verla sin conexión o pasársela a alguien */
+const embBtn=$("embBtn");
+if(Object.keys(EMB).length)embBtn.textContent="Volver a guardar la copia con pósteres";
+embBtn.addEventListener("click",async()=>{
+ if(embBtn.disabled)return;
+ const files=[...new Set(ALL.map(posterFile).concat([(()=>{const t=TM[NEXT.id];return t?(esPost&&t[3]?t[3]:t[2]):null;})()]).filter(Boolean))];
+ const map={},q=[...files];let done=0,fail=0;
+ embBtn.disabled=true;
+ const read=b=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(b);});
+ const work=async()=>{while(q.length){const f=q.shift();
+  try{if(EMB[f]){map[f]=EMB[f];}else{const r=await fetch(ALT+f,{mode:"cors",referrerPolicy:"no-referrer"});if(!r.ok)throw 0;map[f]=await read(await r.blob());}}catch(e){fail++;}
+  done++;embBtn.textContent=`Descargando pósteres… ${done}/${files.length}`;}};
+ await Promise.all([work(),work(),work(),work()]);
+ embBtn.disabled=false;
+ if(fail===files.length){embBtn.textContent="Guardar copia con los pósteres dentro";toast("No he podido descargar los pósteres. Abre este archivo en Chrome, Edge o Firefox, con internet, y vuelve a probar.");return;}
+ const html=SRC.replace(/<script id="emb" type="application\/json">[\s\S]*?<\/script>/,()=>`<script id="emb" type="application/json">${JSON.stringify(map)}<\/script>`);
+ const url=URL.createObjectURL(new Blob([html],{type:"text/html"})),a=document.createElement("a");
+ a.href=url;a.download="Marvel en orden con posteres.html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+ embBtn.textContent="Volver a guardar la copia con pósteres";
+ toast(fail?`Copia guardada; ${fail} pósteres no se pudieron descargar y saldrán como texto.`:"Copia guardada en tus descargas, con todos los pósteres dentro.");
+});
+
+/* Toast */
+let tt,tAct=null;
+function toast(m,label,fn){
+ const el=$("toast"),b=$("toastAct");$("toastMsg").textContent=m;
+ tAct=fn||null;b.hidden=!fn;if(fn)b.textContent=label;
+ el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),fn?6000:3500);
+}
+$("toastAct").addEventListener("click",()=>{const f=tAct;tAct=null;$("toast").classList.remove("on");if(f)f();});
+
+/* Llevar y recuperar progreso */
+document.querySelectorAll("dialog.sm").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close();}));
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+const canLink=/^https?:$/.test(location.protocol);
+const list36=m=>[...m].map(([id,ts])=>ts?id+"."+ts.toString(36):id).join(",");
+const b64e=str=>{let x="";new TextEncoder().encode(str).forEach(c=>x+=String.fromCharCode(c));return btoa(x).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
+const b64d=str=>{const x=atob(str.replace(/-/g,"+").replace(/_/g,"/"));return new TextDecoder().decode(Uint8Array.from(x,c=>c.charCodeAt(0)));};
+const exportCode=()=>"MO1:"+b64e(JSON.stringify({s:list36(seen),n:Object.fromEntries(notes)}));
+const parseList=v=>String(v||"").split(",").map(x=>x.trim()).filter(Boolean).map(x=>{const [id,t]=x.split(".");return [id,t?(parseInt(t,36)||0):0];});
+const parseNotes=o=>new Map(Object.entries(o||{}).map(([id,t])=>[fixNoteId(id),t]).filter(([id,t])=>BYID.has(id)&&typeof t==="string"&&t.trim()));
+function parseCode(v){
+ v=String(v||"").trim();
+ const h=v.indexOf("#p=");if(h>=0){try{v=decodeURIComponent(v.slice(h+3));}catch(e){}}
+ try{
+  if(v.startsWith("MO1:")){const j=JSON.parse(b64d(v.slice(4)));return {s:migrate(parseList(j.s)),n:parseNotes(j.n)};}
+  if(v.startsWith("RD3:")){const j=JSON.parse(b64d(v.slice(4)));return {s:migrate(parseList(j.s)),n:parseNotes(j.n)};}
+ }catch(e){return {s:new Map(),n:null};}
+ return {s:migrate(parseList(v.replace(/^RD2?:/,""))),n:null};
+}
+async function copy(text,ta){
+ try{await navigator.clipboard.writeText(text);return true;}catch(e){}
+ try{ta.value=text;ta.select();return document.execCommand("copy");}catch(e){return false;}
+}
+const EXP_HINT="Copia el código y pégalo en «Recuperar progreso» en el otro navegador o dispositivo. Lleva tus marcas y tus notas.";
+$("exp").addEventListener("click",()=>{$("expCode").value=exportCode();$("expHint").textContent=EXP_HINT;$("cpLink").hidden=!canLink;$("dlgExp").showModal();});
+async function doCopy(text,okMsg){
+ if(await copy(text,$("expCode"))){$("dlgExp").close();toast(okMsg);}
+ else $("expHint").textContent="Tu navegador no deja copiar automáticamente: selecciona el texto y cópialo a mano.";
+}
+$("cpCode").addEventListener("click",()=>doCopy(exportCode(),"Código copiado. En el otro dispositivo, pulsa «Recuperar progreso»."));
+$("cpLink").addEventListener("click",()=>doCopy(location.href.split("#")[0]+"#p="+encodeURIComponent(exportCode()),"Enlace copiado. Ábrelo en el otro dispositivo."));
+const clearHash=()=>{if(location.hash.startsWith("#p="))history.replaceState(null,"",location.pathname+location.search);};
+function openImport(pref,msg){
+ $("impCode").value=pref||"";$("impErr").hidden=true;
+ $("impMsg").textContent=msg||"Pega el código o el enlace que copiaste. Sustituirá lo que tengas marcado aquí. También acepta los códigos de la web antigua, «Rumbo a Doomsday».";
+ $("dlgImp").showModal();$("impCode").focus();
+}
+$("imp").addEventListener("click",()=>openImport());
+$("impGo").addEventListener("click",()=>{
+ const r=parseCode($("impCode").value);
+ if(!r.s.size&&!(r.n&&r.n.size)){$("impErr").hidden=false;return;}
+ const before=new Map(seen),nb=new Map(notes);
+ seen=r.s;if(r.n)notes=r.n;save();saveNotes();render();$("dlgImp").close();
+ const steps=[...r.s.keys()].filter(k=>BYID.has(k)).length,nn=r.n?r.n.size:0;
+ toast(steps+(steps===1?" título recuperado":" títulos recuperados")+(nn?` y ${nn} ${nn===1?"nota":"notas"}.`:"."),"Deshacer",()=>{seen=before;notes=nb;save();saveNotes();render();});
+});
+$("dlgImp").addEventListener("close",clearHash);
+$("reset").addEventListener("click",()=>$("dlgAsk").showModal());
+$("askOk").addEventListener("click",()=>{
+ const before=new Map(seen);seen.clear();save();render();$("dlgAsk").close();
+ toast("Progreso borrado.","Deshacer",()=>{seen=before;save();render();});
+});
+
+/* Sincronía entre pestañas y cambio de día */
+addEventListener("storage",e=>{if(e.key===KEY){seen=load();render();}else if(e.key===NKEY){notes=loadNotes();render();}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){update();renderFinal();}});
+
+/* iPhone: invitar a instalarla para que Safari no borre lo marcado */
+try{
+ const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+ if(ios&&!standalone&&/^https?:$/.test(location.protocol)&&store.get(KEY+"-ios")!=="1")$("iosHint").hidden=false;
+ $("iosOk").addEventListener("click",()=>{$("iosHint").hidden=true;store.set(KEY+"-ios","1");});
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+}catch(e){}
+
+render();renderFinal();
+if(location.hash.startsWith("#p="))openImport(location.hash,"Has abierto un enlace con progreso guardado. Si lo importas, sustituirá lo que tengas marcado en este navegador.");
+
+</script>
+</body>
+</html>
